@@ -1,0 +1,98 @@
+---
+import MailIcon from "./icons/Mail.astro"
+import LinkedInIcon from "./icons/LinkedIn.astro"
+import ArrowRight from "./icons/ArrowRight.astro"
+
+const email = "miduga@gmail.com"
+---
+
+<div class="relative isolate overflow-hidden rounded-3xl p-px" data-reveal>
+  <!-- Rotating gradient border -->
+  <div
+    class="absolute inset-[-200%] -z-10 animate-[spin_8s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0%,#fbbf24_10%,#f97316_20%,transparent_35%,transparent_50%,#f43f5e_60%,#fbbf24_70%,transparent_85%)] opacity-70"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div
+    class="relative overflow-hidden rounded-[calc(1.5rem-1px)] bg-white/95 px-6 py-16 text-center backdrop-blur-xl sm:px-12 md:py-20 dark:bg-[#0b0c10]/95"
+  >
+    <!-- Ambient glows -->
+    <div class="pointer-events-none absolute -left-24 -top-24 size-72 rounded-full bg-yellow-400/20 blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -bottom-24 -right-24 size-72 rounded-full bg-rose-500/15 blur-3xl" aria-hidden="true"></div>
+    <div class="dot-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true"></div>
+
+    <div class="relative">
+      <p class="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-yellow-600 dark:text-yellow-400">
+        ¿Tienes un proyecto en mente?
+      </p>
+      <h2 class="mx-auto max-w-2xl text-balance text-4xl font-extrabold tracking-tight text-gray-900 md:text-5xl dark:text-white">
+        Hablemos y construyamos algo <span class="gradient-name">increíble</span>
+      </h2>
+      <p class="mx-auto mt-5 max-w-xl text-pretty text-lg text-gray-600 dark:text-gray-400">
+        Cuéntame tu idea y te ayudaré a convertirla en una aplicación web o móvil
+        rápida, accesible y única.
+      </p>
+
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href={`mailto:${email}`}
+          data-magnetic="0.25"
+          class="btn-shine group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-yellow-400 to-orange-500 px-7 py-3.5 font-semibold text-black shadow-lg shadow-orange-500/25 hover:shadow-xl hover:shadow-orange-500/40"
+        >
+          <MailIcon class="size-5" />
+          Escríbeme
+          <ArrowRight class="size-4 transition-transform group-hover:translate-x-1" />
+        </a>
+        <a
+          href="https://linkedin.com/in/midudev"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-magnetic="0.2"
+          class="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/70 px-6 py-3.5 font-medium text-gray-800 backdrop-blur hover:border-gray-900 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-white"
+        >
+          <LinkedInIcon class="size-5" />
+          LinkedIn
+        </a>
+      </div>
+
+      <button
+        type="button"
+        data-copy-email={email}
+        class="group mt-8 inline-flex items-center gap-2 rounded-lg px-3 py-1.5 font-mono text-sm text-gray-500 transition hover:bg-black/5 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-white"
+      >
+        {email}
+        <span class="copy-label rounded bg-black/5 px-1.5 py-0.5 font-sans text-[11px] dark:bg-white/10">Copiar</span>
+      </button>
+      <span class="sr-only" aria-live="polite" data-copy-status></span>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const button = document.querySelector<HTMLButtonElement>("[data-copy-email]")
+    const label = button?.querySelector<HTMLElement>(".copy-label")
+    const status = document.querySelector<HTMLElement>("[data-copy-status]")
+    if (!button || !label) return
+
+    let timeout = 0
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copyEmail ?? "")
+        label.textContent = "¡Copiado!"
+        label.classList.add("bg-emerald-500/15", "text-emerald-600", "dark:text-emerald-300")
+        if (status) status.textContent = "Email copiado al portapapeles"
+      } catch {
+        window.location.href = `mailto:${button.dataset.copyEmail}`
+        return
+      }
+      clearTimeout(timeout)
+      timeout = window.setTimeout(() => {
+        label.textContent = "Copiar"
+        label.classList.remove("bg-emerald-500/15", "text-emerald-600", "dark:text-emerald-300")
+        if (status) status.textContent = ""
+      }, 2000)
+    })
+  })
+</script>

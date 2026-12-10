@@ -3,12 +3,38 @@ import ExperienceItem from "./ExperienceItem.astro"
 import experience from "@/data/experience.json"
 ---
 
-<ol class="relative mt-16" aria-label="Experiencia laboral">
+<ol class="timeline relative" data-timeline aria-label="Experiencia laboral">
   {
     experience.map((exp, i) => (
-      <li class="anim-fade-in" style={`animation-delay: ${i * 150}ms`}>
+      <li data-reveal data-reveal-delay={i * 80}>
         <ExperienceItem {...exp} />
       </li>
     ))
   }
 </ol>
+
+<style>
+  /* Track */
+  .timeline::before,
+  .timeline::after {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 0.5rem;
+    width: 2px;
+    border-radius: 9999px;
+  }
+  .timeline::before {
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.1);
+  }
+  :global(.dark) .timeline::before {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  /* Fill, driven by --progress (0..1) from the scroll script */
+  .timeline::after {
+    height: calc((100% - 0.5rem) * var(--progress, 0));
+    background: linear-gradient(to bottom, #fbbf24, #f97316, #f43f5e);
+    box-shadow: 0 0 12px rgba(251, 191, 36, 0.6);
+  }
+</style>

@@ -2,116 +2,135 @@
 import ThemeToggle from "./ThemeToggle.astro"
 
 const navItems = [
-  {
-    title: "Experiencia",
-    label: "experiencia",
-    url: "/#experiencia",
-  },
-  {
-    title: "Proyectos",
-    label: "proyectos",
-    url: "/#proyectos",
-  },
-  {
-    title: "Sobre mí",
-    label: "sobre-mi",
-    url: "/#sobre-mi",
-  },
-  {
-    title: "Contacto",
-    label: "contacto",
-    url: "mailto:miduga@gmail.com",
-  },
+  { title: "Experiencia", section: "experiencia", url: "/#experiencia" },
+  { title: "Proyectos", section: "proyectos", url: "/#proyectos" },
+  { title: "Sobre mí", section: "sobre-mi", url: "/#sobre-mi" },
+  { title: "Contacto", section: "contacto", url: "/#contacto" },
 ]
 ---
 
 <header
-  class="fixed top-0 z-10 flex items-center justify-center w-full mx-auto mt-4"
+  id="site-header"
+  class="fixed inset-x-0 top-0 z-40 flex justify-center px-3 pt-4"
 >
   <nav
-    class="header-nav flex gap-x-1 px-4 py-1.5 text-sm font-medium rounded-full text-gray-600 dark:text-gray-300 justify-center items-center border border-transparent"
+    class="header-nav anim-fade-in relative flex items-center gap-x-0.5 rounded-full border border-transparent px-2 py-1.5 text-sm font-medium text-gray-600 transition-all duration-500 dark:text-gray-300"
+    aria-label="Navegación principal"
   >
+    <a
+      href="/"
+      class="mr-1 hidden size-8 place-items-center rounded-full bg-gradient-to-br from-yellow-400 to-orange-500 text-xs font-black text-black shadow-md shadow-orange-500/20 transition hover:scale-110 sm:grid"
+      aria-label="Inicio"
+    >
+      md
+    </a>
+
+    <span
+      class="nav-indicator pointer-events-none absolute left-0 top-1/2 h-8 -translate-y-1/2 rounded-full bg-yellow-400/15 opacity-0 ring-1 ring-yellow-400/30"
+      aria-hidden="true"
+    ></span>
+
     {
       navItems.map((link) => (
         <a
-          class="nav-link relative text-xs sm:text-sm block px-1.5 sm:px-3 py-2 sm:py-1.5 rounded-full transition-colors duration-200 hover:text-yellow-500 dark:hover:text-yellow-400"
-          aria-label={link.label}
+          class="nav-link relative z-10 block rounded-full px-2 py-1.5 text-xs transition-colors duration-200 hover:text-gray-900 sm:px-3 sm:text-sm dark:hover:text-white"
+          data-nav-section={link.section}
           href={link.url}
         >
           {link.title}
         </a>
       ))
     }
-    <div class="ml-2 pl-2 border-l border-gray-300/30 dark:border-white/10">
+    <div class="ml-1 border-l border-gray-300/50 pl-2 dark:border-white/10">
       <ThemeToggle />
     </div>
   </nav>
 </header>
 
 <script>
+  let abort: AbortController | null = null
+
   document.addEventListener("astro:page-load", () => {
-    const sections = document.querySelectorAll("section")
-    const navItems = document.querySelectorAll("header nav a")
+    abort?.abort()
+    abort = new AbortController()
+    const { signal } = abort
 
-    const callback = (entries: any[]) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          navItems.forEach((item) => {
-            if (item.getAttribute("aria-label") == entry.target.id) {
-              item.classList.add("text-yellow-500", "dark:text-yellow-400", "bg-yellow-400/10")
-              item.classList.remove("text-gray-600", "dark:text-gray-300")
-            } else {
-              item.classList.remove("text-yellow-500", "dark:text-yellow-400", "bg-yellow-400/10")
-              item.classList.add("text-gray-600", "dark:text-gray-300")
-            }
-          })
-        }
-      })
-    }
+    const header = document.getElementById("site-header")
+    const nav = header?.querySelector<HTMLElement>(".header-nav")
+    const indicator = header?.querySelector<HTMLElement>(".nav-indicator")
+    const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-nav-section]")]
+    if (!header || !nav || !indicator) return
 
-    const observer = new IntersectionObserver(callback, {
-      root: null,
-      rootMargin: "0px",
-      threshold: 0.3,
-    })
+    let active: HTMLAnchorElement | null = null
 
-    sections.forEach((section) => {
-      observer.observe(section)
-    })
-
-    document.onvisibilitychange = () => {
-      if (document.visibilityState === "hidden") {
-        observer.disconnect()
-      } else {
-        sections.forEach((section) => {
-          observer.observe(section)
-        })
+    const moveIndicator = (target: HTMLElement | null) => {
+      if (!target) {
+        indicator.style.opacity = "0"
+        return
       }
+      indicator.style.opacity = "1"
+      indicator.style.width = `${target.offsetWidth}px`
+      indicator.style.transform = `translate(${target.offsetLeft}px, -50%)`
     }
+
+    const setActive = (link: HTMLAnchorElement | null) => {
+      active = link
+      links.forEach((l) => {
+        const isActive = l === link
+        l.classList.toggle("is-active", isActive)
+        if (isActive) l.setAttribute("aria-current", "location")
+        else l.removeAttribute("aria-current")
+      })
+      moveIndicator(link)
+    }
+
+    links.forEach((link) => {
+      link.addEventListener("pointerenter", () => moveIndicator(link), { signal })
+    })
+    nav.addEventListener("pointerleave", () => moveIndicator(active), { signal })
+
+    // Track which section is in the middle of the viewport.
+    const sections = links
+      .map((l) => document.getElementById(l.dataset.navSection ?? ""))
+      .filter((s): s is HTMLElement => s !== null)
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return
+          const link = links.find((l) => l.dataset.navSection === entry.target.id) ?? null
+          setActive(link)
+        })
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    )
+    sections.forEach((s) => observer.observe(s))
+    signal.addEventListener("abort", () => observer.disconnect())
+
+    // Clear the active state at the very top of the page (hero).
+    const onScroll = () => {
+      header.classList.toggle("is-scrolled", window.scrollY > 24)
+      if (window.scrollY < window.innerHeight * 0.4) setActive(null)
+    }
+    window.addEventListener("scroll", onScroll, { passive: true, signal })
+    window.addEventListener("resize", () => moveIndicator(active), { passive: true, signal })
+    onScroll()
   })
 </script>
 
 <style>
-  .header-nav {
-    animation: nav-appear 1s linear both;
-    animation-timeline: scroll();
-    animation-range: 0 100px;
+  .nav-indicator {
+    transition:
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.3s ease;
   }
 
-  .header-nav {
-    @apply dark:bg-gray-900/80 bg-white/60;
+  .nav-link.is-active {
+    @apply font-semibold text-yellow-600 dark:text-yellow-400;
   }
 
-  .nav-link.text-yellow-500 {
-    @apply font-semibold;
-  }
-
-  @keyframes nav-appear {
-    0% {
-      @apply dark:bg-gray-900/0 bg-white/0 border-transparent shadow-none;
-    }
-    to {
-      @apply shadow-lg ring-1 backdrop-blur-md ring-white/10 dark:ring-white/5 border-gray-200/20 dark:border-white/5;
-    }
+  #site-header.is-scrolled .header-nav {
+    @apply border-black/5 bg-white/70 shadow-lg shadow-black/5 backdrop-blur-xl dark:border-white/10 dark:bg-gray-900/70 dark:shadow-black/40;
   }
 </style>

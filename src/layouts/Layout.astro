@@ -47,6 +47,8 @@ const jsonLd = {
     <meta name="description" content={description} />
     <meta name="author" content="Miguel Ángel Durán" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#f9fafb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#07080b" media="(prefers-color-scheme: dark)" />
 
     <!-- Canonical -->
     <link rel="canonical" href={canonical} />
@@ -79,16 +81,38 @@ const jsonLd = {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <meta name="darkreader-lock" />
+
+    <!-- Apply the theme before first paint to avoid a flash of the wrong theme -->
+    <script is:inline>
+      (function () {
+        var root = document.documentElement
+        root.classList.add("js")
+        var stored = null
+        try { stored = localStorage.getItem("theme") } catch (e) {}
+        var dark =
+          stored === "dark" ||
+          ((!stored || stored === "system") &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches)
+        root.classList.toggle("dark", dark)
+      })()
+    </script>
     <ViewTransitions />
   </head>
 
-  <body class="relative text-black dark:text-white">
-    <div
-      class="fixed inset-0 z-[-2] bg-gray-50 dark:bg-gray-950
-      bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(251,191,36,0.14),rgba(255,255,255,0.9))]
-      dark:bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(251,191,36,0.08),rgba(0,0,0,0))]"
-    >
+  <body class="relative overflow-x-hidden text-gray-900 antialiased selection:bg-yellow-400/30 dark:text-white/90">
+    <!-- ── Background layers ─────────────────────────────────────── -->
+    <div class="pointer-events-none fixed inset-0 z-[-3] bg-gray-50 dark:bg-[#07080b]" aria-hidden="true"></div>
+
+    <!-- Aurora blobs -->
+    <div class="pointer-events-none fixed inset-0 z-[-2] overflow-hidden" aria-hidden="true">
+      <div class="aurora-blob left-[-10%] top-[-20%] size-[42rem] bg-yellow-400/25 dark:bg-yellow-500/[0.13]"></div>
+      <div class="aurora-blob right-[-15%] top-[-10%] size-[36rem] bg-orange-400/20 dark:bg-orange-600/[0.12] [animation-delay:-7s]"></div>
+      <div class="aurora-blob left-[30%] top-[25%] size-[30rem] bg-rose-300/20 dark:bg-fuchsia-700/[0.08] [animation-delay:-14s]"></div>
     </div>
+
+    <!-- Dot grid, fading out toward the bottom -->
+    <div class="dot-grid pointer-events-none fixed inset-0 z-[-2]" aria-hidden="true"></div>
+
     <!-- Grain texture overlay for tactile depth -->
     <div
       class="pointer-events-none fixed inset-0 z-[-1] opacity-[0.035] dark:opacity-[0.05]"
@@ -96,123 +120,390 @@ const jsonLd = {
       aria-hidden="true"
     >
     </div>
+
+    <!-- Cursor-following spotlight + ring (desktop only) -->
+    <div data-cursor-glow class="cursor-glow" aria-hidden="true"></div>
+    <div data-cursor class="cursor-ring" aria-hidden="true"></div>
+
+    <!-- Scroll progress -->
+    <div
+      data-scroll-progress
+      class="fixed inset-x-0 top-0 z-50 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-yellow-400 via-orange-500 to-rose-500"
+      aria-hidden="true"
+    >
+    </div>
+
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-yellow-400 focus:px-4 focus:py-2 focus:text-black"
+    >
+      Saltar al contenido
+    </a>
+
     <Header />
     <slot />
     <Footer />
+
+    <!-- Back to top -->
+    <button
+      type="button"
+      data-back-to-top
+      class="back-to-top fixed bottom-6 right-6 z-40 grid size-11 place-items-center rounded-full border border-black/10 bg-white/80 text-gray-700 shadow-lg backdrop-blur-md transition hover:-translate-y-1 hover:border-yellow-400/60 hover:text-yellow-600 dark:border-white/10 dark:bg-gray-900/80 dark:text-gray-200 dark:hover:text-yellow-400"
+      aria-label="Volver arriba"
+    >
+      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5" /><path d="m5 12 7-7 7 7" />
+      </svg>
+    </button>
+
+    <script>
+      import "@/scripts/effects"
+    </script>
+
     <style is:global>
       :root {
-        color-scheme: light dark;
+        color-scheme: light;
+      }
+      :root.dark {
+        color-scheme: dark;
       }
 
       html {
         font-family: "Onest Variable", system-ui, sans-serif;
         scroll-behavior: smooth;
+        scroll-padding-top: 5rem;
       }
 
       body {
-        color: rgba(17, 17, 17, 0.9);
         display: flex;
         flex-direction: column;
         min-height: 100vh;
         overscroll-behavior: none;
       }
 
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(120, 120, 120, 0.35);
+        border-radius: 9999px;
+        border: 2px solid transparent;
+        background-clip: content-box;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background-color: rgba(251, 191, 36, 0.6);
+      }
+
+      :focus-visible {
+        outline: 2px solid rgb(251 191 36);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+
+      /* ── Background ──────────────────────────────────────────────── */
+      @keyframes aurora {
+        0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+        33% { transform: translate3d(6%, -4%, 0) scale(1.08); }
+        66% { transform: translate3d(-5%, 5%, 0) scale(0.95); }
+      }
+      @keyframes shimmer {
+        from { background-position: 0% 50%; }
+        to { background-position: 200% 50%; }
+      }
+
+      .aurora-blob {
+        position: absolute;
+        border-radius: 9999px;
+        filter: blur(90px);
+        animation: aurora 22s ease-in-out infinite;
+        will-change: transform;
+      }
+
+      .dot-grid {
+        background-image: radial-gradient(rgba(0, 0, 0, 0.09) 1px, transparent 1px);
+        background-size: 26px 26px;
+        mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 30%, transparent 100%);
+        -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 30%, transparent 100%);
+      }
+      .dark .dot-grid {
+        background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      }
+
+      /* ── Cursor ──────────────────────────────────────────────────── */
+      .cursor-glow {
+        pointer-events: none;
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        opacity: 0;
+        transition: opacity 0.6s ease;
+        background: radial-gradient(
+          600px circle at var(--cx, 50%) var(--cy, 30%),
+          rgba(251, 191, 36, 0.09),
+          transparent 45%
+        );
+      }
+      .dark .cursor-glow {
+        background: radial-gradient(
+          600px circle at var(--cx, 50%) var(--cy, 30%),
+          rgba(251, 191, 36, 0.06),
+          transparent 45%
+        );
+      }
+      .cursor-glow.is-visible {
+        opacity: 1;
+      }
+
+      .cursor-ring {
+        pointer-events: none;
+        position: fixed;
+        left: -18px;
+        top: -18px;
+        z-index: 100;
+        width: 36px;
+        height: 36px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      .cursor-ring::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 9999px;
+        border: 1.5px solid rgba(245, 158, 11, 0.7);
+        transition:
+          transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+          background-color 0.25s ease,
+          border-color 0.25s ease;
+      }
+      .cursor-ring.is-visible {
+        opacity: 1;
+      }
+      .cursor-ring.is-hovering::after {
+        transform: scale(1.6);
+        background-color: rgba(251, 191, 36, 0.12);
+        border-color: rgba(251, 191, 36, 0.4);
+      }
+      .cursor-ring.is-pressed::after {
+        transform: scale(0.8);
+      }
+      @media (hover: none), (pointer: coarse) {
+        .cursor-ring,
+        .cursor-glow {
+          display: none;
         }
       }
 
-      @media (prefers-color-scheme: dark) {
-        body {
-          color: rgba(255, 255, 255, 0.9);
-        }
+      /* ── Back to top ─────────────────────────────────────────────── */
+      .back-to-top {
+        opacity: 0;
+        pointer-events: none;
+        translate: 0 12px;
+        transition:
+          opacity 0.3s ease,
+          translate 0.3s ease,
+          transform 0.2s ease,
+          color 0.2s ease,
+          border-color 0.2s ease;
+      }
+      .back-to-top.is-visible {
+        opacity: 1;
+        pointer-events: auto;
+        translate: 0 0;
       }
 
-      @keyframes blur {
-        to {
-          backdrop-filter: blur(20px);
-          border-width: 1px;
-          border-color: rgba(0, 0, 0);
-          padding: 0.25rem 0.75rem;
-          display: flex;
-          flex-direction: row;
-          align-items: center;
-          background-color: rgb(229, 229, 229);
-          border-radius: 9999px;
-        }
-      }
-
-      @media (prefers-color-scheme: dark) {
-        @keyframes blur {
-          from {
-            border: 0px;
-          }
-          to {
-            box-shadow:
-              0px 5px 50px -5px rgba(0, 0, 0, 0.1),
-              0px 0px 0 1px rgba(0, 0, 0, 0.3);
-            background: rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(20px);
-            border-width: 1px;
-            border-color: rgba(0, 0, 0);
-            padding-left: 0.75rem;
-            padding-right: 0.75rem;
-            padding-top: 0.25rem;
-            padding-bottom: 0.25rem;
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            background-color: rgba(0, 0, 0, 0.3);
-            border-radius: 9999px;
-          }
-        }
-      }
-
-      /* ── Design system: staggered entrance animations ─────────────── */
+      /* ── Entrance animations (above the fold) ────────────────────── */
       @keyframes fade-in-up {
         from {
           opacity: 0;
           translate: 0 20px;
+          filter: blur(6px);
         }
         to {
           opacity: 1;
           translate: 0 0;
+          filter: blur(0);
         }
       }
 
       .anim-fade-in {
-        animation: fade-in-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation: fade-in-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
       }
       .anim-delay-1 { animation-delay: 120ms; }
       .anim-delay-2 { animation-delay: 260ms; }
       .anim-delay-3 { animation-delay: 400ms; }
       .anim-delay-4 { animation-delay: 540ms; }
+      .anim-delay-5 { animation-delay: 680ms; }
 
-      /* Gradient text utility for the hero name */
+      /* ── Scroll reveal (below the fold) ──────────────────────────── */
+      .js [data-reveal] {
+        opacity: 0;
+        translate: 0 28px;
+        filter: blur(6px);
+        transition:
+          opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+          translate 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+          filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      /* `none` (not 0 / blur(0)) so revealed elements don't keep an extra compositing layer */
+      .js [data-reveal].is-visible {
+        opacity: 1;
+        translate: none;
+        filter: none;
+      }
+
+      /* ── Gradient text ───────────────────────────────────────────── */
       .gradient-name {
-        background: linear-gradient(135deg, #f59e0b 10%, #f97316 90%);
+        background: linear-gradient(
+          90deg,
+          #f59e0b 0%,
+          #f97316 25%,
+          #f43f5e 50%,
+          #f97316 75%,
+          #f59e0b 100%
+        );
+        background-size: 200% auto;
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
         color: transparent;
+        animation: shimmer 6s linear infinite;
       }
 
-      /* Scroll-triggered reveal for named sections (below the fold) */
-      @supports (animation-timeline: view()) {
-        [data-section] {
-          animation: fade-in-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-          animation-timeline: view();
-          animation-range: entry 0% entry 18%;
-        }
+      /* ── 3D tilt ─────────────────────────────────────────────────── */
+      [data-tilt] {
+        transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        transform-style: preserve-3d;
+        will-change: transform;
+      }
+      [data-tilt].is-tilting {
+        transition: transform 0.1s linear;
+      }
+      .tilt-glare {
+        pointer-events: none;
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        background: radial-gradient(
+          circle at var(--gx, 50%) var(--gy, 50%),
+          rgba(255, 255, 255, 0.28),
+          transparent 55%
+        );
+        mix-blend-mode: soft-light;
+      }
+      [data-tilt].is-tilting .tilt-glare {
+        opacity: 1;
       }
 
+      /* ── Spotlight border ────────────────────────────────────────── */
+      /* Usage: <div class="spotlight-card" data-spotlight><div class="spotlight-inner">…</div></div>
+         The 1px padding of the outer card is the border; the glow shows through it. */
+      .spotlight-card {
+        --radius: 1rem;
+        position: relative;
+        border-radius: var(--radius);
+        padding: 1px;
+        background: rgba(0, 0, 0, 0.08);
+      }
+      .dark .spotlight-card {
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .spotlight-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        background: radial-gradient(
+          320px circle at var(--mx, 50%) var(--my, 50%),
+          rgba(251, 191, 36, 0.9),
+          transparent 45%
+        );
+      }
+      .spotlight-inner {
+        position: relative;
+        isolation: isolate;
+        height: 100%;
+        border-radius: calc(var(--radius) - 1px);
+        background: rgba(255, 255, 255, 0.82);
+        backdrop-filter: blur(12px);
+      }
+      .dark .spotlight-inner {
+        background: rgba(13, 14, 19, 0.9);
+      }
+      .spotlight-inner::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.4s ease;
+        background: radial-gradient(
+          500px circle at var(--mx, 50%) var(--my, 50%),
+          rgba(251, 191, 36, 0.1),
+          transparent 45%
+        );
+      }
+      .spotlight-card:hover::before,
+      .spotlight-card:hover .spotlight-inner::before {
+        opacity: 1;
+      }
+
+      /* ── Shine sweep for primary buttons ─────────────────────────── */
+      .btn-shine {
+        position: relative;
+        overflow: hidden;
+      }
+      .btn-shine::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        translate: -120% 0;
+        background: linear-gradient(
+          110deg,
+          transparent 30%,
+          rgba(255, 255, 255, 0.55) 50%,
+          transparent 70%
+        );
+        transition: translate 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .btn-shine:hover::after {
+        translate: 120% 0;
+      }
+
+      /* !important so Tailwind `transition-*` utilities on the same element don't drop the transform easing */
+      [data-magnetic] {
+        transition-property: transform, color, background-color, border-color, box-shadow !important;
+        transition-duration: 0.35s !important;
+        transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+      }
+
+      /* ── Reduced motion ──────────────────────────────────────────── */
       @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
         .anim-fade-in,
-        [data-section] {
-          animation: none !important;
+        .js [data-reveal] {
           opacity: 1 !important;
           translate: none !important;
+          filter: none !important;
         }
       }
     </style>

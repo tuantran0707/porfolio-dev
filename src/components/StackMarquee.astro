@@ -1,0 +1,43 @@
+---
+import stack from "@/data/stack.json"
+
+// Two rows scrolling in opposite directions; each list is duplicated for a seamless loop.
+const half = Math.ceil(stack.length / 2)
+const rows = [stack.slice(0, half), stack.slice(half)]
+---
+
+<div class="marquee-mask relative flex flex-col gap-4 overflow-hidden py-2" data-reveal>
+  <ul class="sr-only">
+    {stack.map((tech) => <li>{tech.name}</li>)}
+  </ul>
+  {
+    rows.map((row, rowIndex) => (
+      <div class="marquee-row group flex gap-4" aria-hidden="true">
+        {[0, 1].map(() => (
+          <ul
+            class={`flex shrink-0 gap-4 animate-marquee group-hover:[animation-play-state:paused] ${
+              rowIndex % 2 === 1 ? "[animation-direction:reverse]" : ""
+            }`}
+          >
+            {[...row, ...row].map((tech) => (
+              <li class="flex items-center gap-2.5 whitespace-nowrap rounded-full border border-black/10 bg-white/60 px-5 py-2.5 text-sm font-medium text-gray-700 shadow-sm backdrop-blur-sm transition-colors hover:border-yellow-400/60 dark:border-white/10 dark:bg-white/[0.04] dark:text-gray-200">
+                <span
+                  class="size-2.5 rounded-full shadow-[0_0_10px_var(--dot)]"
+                  style={`background:${tech.color};--dot:${tech.color}`}
+                />
+                {tech.name}
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .marquee-mask {
+    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  }
+</style>

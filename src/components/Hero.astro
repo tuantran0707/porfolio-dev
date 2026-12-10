@@ -1,27 +1,51 @@
 ---
-const personalImageAlt = "Miguel Ángel"
 import Badge from "@/components/Badge.astro"
 import GitHubIcon from "@/components/icons/GitHub.astro"
 import LinkedInIcon from "@/components/icons/LinkedIn.astro"
 import MailIcon from "@/components/icons/Mail.astro"
 import SparklesIcon from "@/components/icons/Sparkles.astro"
+import ArrowRight from "@/components/icons/ArrowRight.astro"
 import SocialPill from "@/components/SocialPill.astro"
+
+const personalImageAlt = "Miguel Ángel"
+const name = "midudev"
+const roles = [
+  "Ingeniero de Software",
+  "Creador de Contenido",
+  "Frontend Architect",
+  "Desarrollador Web",
+]
+
+const stats = [
+  { value: 15, suffix: "+", label: "Años de experiencia" },
+  { value: 1, suffix: "M+", label: "Visitas en un mes a AdventJS" },
+  { value: 50, suffix: "K+", label: "Retos completados" },
+]
 ---
 
-<div class="max-w-xl">
-  <div class="anim-fade-in flex gap-4 mb-6 items-center">
-    <!-- Avatar with ambient glow -->
+<div class="relative w-full">
+  <div class="anim-fade-in mb-8 flex items-center gap-4">
+    <!-- Avatar with rotating gradient ring -->
     <div class="relative flex-shrink-0">
       <div
-        class="absolute inset-0 rounded-full bg-yellow-400/30 dark:bg-yellow-400/20 blur-xl scale-125"
+        class="absolute inset-0 scale-125 rounded-full bg-yellow-400/30 blur-xl dark:bg-yellow-400/20"
         aria-hidden="true"
       >
       </div>
-      <img
-        class="relative rounded-full shadow-2xl size-20 ring-2 ring-yellow-400/60 ring-offset-2 ring-offset-gray-50 dark:ring-offset-gray-950"
-        src="/midudev.webp"
-        alt={personalImageAlt}
-      />
+      <div class="relative rounded-full p-[2px]">
+        <div
+          class="absolute inset-0 animate-spin-slow rounded-full bg-[conic-gradient(from_0deg,#fbbf24,#f97316,#f43f5e,#fbbf24)]"
+          aria-hidden="true"
+        >
+        </div>
+        <img
+          class="relative size-20 rounded-full border-2 border-gray-50 object-cover shadow-2xl dark:border-[#07080b]"
+          src="/midudev.webp"
+          alt={personalImageAlt}
+          width="80"
+          height="80"
+        />
+      </div>
     </div>
     <a
       href="https://linkedin.com/in/midudev"
@@ -34,13 +58,37 @@ import SocialPill from "@/components/SocialPill.astro"
   </div>
 
   <h1
-    class="anim-fade-in anim-delay-1 text-4xl font-bold tracking-tight text-gray-800 sm:text-5xl dark:text-white"
+    class="text-5xl font-extrabold tracking-tight text-gray-900 sm:text-6xl md:text-7xl dark:text-white"
   >
-    Hey, soy <span class="gradient-name">midudev</span>
+    <span class="anim-fade-in anim-delay-1 inline-block">Hey, soy</span>
+    <span class="relative inline-block whitespace-nowrap" aria-label={name}>
+      {
+        name.split("").map((char, i) => (
+          <span
+            class="hero-letter gradient-name inline-block"
+            style={`animation-delay: ${250 + i * 55}ms, -${(i * 0.35).toFixed(2)}s`}
+            aria-hidden="true"
+          >
+            {char}
+          </span>
+        ))
+      }
+    </span>
   </h1>
 
   <p
-    class="anim-fade-in anim-delay-2 mt-6 text-xl text-gray-800 dark:[&>strong]:text-yellow-200 [&>strong]:text-yellow-500 [&>strong]:font-semibold dark:text-gray-300"
+    class="anim-fade-in anim-delay-2 mt-5 flex min-h-[2.25rem] items-center text-2xl font-semibold text-gray-700 sm:text-3xl dark:text-gray-200"
+    aria-label={roles.join(", ")}
+  >
+    <span aria-hidden="true" class="text-gray-400 dark:text-gray-500">&gt;&nbsp;</span>
+    <span data-typewriter={JSON.stringify(roles)} aria-hidden="true">{roles[0]}</span>
+    <span
+      class="ml-0.5 inline-block h-[1.1em] w-[3px] animate-blink rounded-full bg-yellow-500"
+      aria-hidden="true"></span>
+  </p>
+
+  <p
+    class="anim-fade-in anim-delay-3 mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-gray-600 sm:text-xl dark:text-gray-400 [&>strong]:font-semibold [&>strong]:text-gray-900 dark:[&>strong]:text-yellow-200"
   >
     +15 años de experiencia. <strong
       >Ingeniero de Software y Creador de Contenido sobre Programación</strong
@@ -49,20 +97,76 @@ import SocialPill from "@/components/SocialPill.astro"
   </p>
 
   <nav
-    class="anim-fade-in anim-delay-3 flex flex-wrap gap-4 mt-8"
+    class="anim-fade-in anim-delay-4 mt-10 flex flex-wrap items-center gap-3"
     aria-label="Redes sociales y contacto"
   >
-    <SocialPill href="mailto:miduga@gmail.com">
-      <MailIcon class="size-4" />
+    <a
+      href="mailto:miduga@gmail.com"
+      data-magnetic="0.25"
+      class="btn-shine group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-yellow-400 to-orange-500 px-6 py-3 font-semibold text-black shadow-lg shadow-orange-500/25 transition-shadow hover:shadow-xl hover:shadow-orange-500/40"
+    >
+      <MailIcon class="size-5" />
       Contáctame
-    </SocialPill>
-    <SocialPill href="https://linkedin.com/in/midudev">
-      <LinkedInIcon class="size-4" />
+      <ArrowRight class="size-4 transition-transform group-hover:translate-x-1" />
+    </a>
+    <SocialPill href="https://linkedin.com/in/midudev" data-magnetic="0.2">
+      <LinkedInIcon class="size-5" />
       LinkedIn
     </SocialPill>
-    <SocialPill href="https://github.com/midudev">
-      <GitHubIcon class="size-4" />
+    <SocialPill href="https://github.com/midudev" data-magnetic="0.2">
+      <GitHubIcon class="size-5" />
       GitHub
     </SocialPill>
   </nav>
+
+  <dl
+    class="anim-fade-in anim-delay-5 mt-14 grid max-w-2xl grid-cols-3 divide-x divide-black/10 rounded-2xl border border-black/5 bg-white/50 py-5 backdrop-blur-sm dark:divide-white/10 dark:border-white/10 dark:bg-white/[0.03]"
+  >
+    {
+      stats.map((stat) => (
+        <div class="flex flex-col items-center px-2 text-center sm:px-4">
+          <dt class="order-2 mt-1 text-xs text-gray-500 sm:text-sm dark:text-gray-400">
+            {stat.label}
+          </dt>
+          <dd class="order-1 text-3xl font-bold tracking-tight text-gray-900 tabular-nums sm:text-4xl dark:text-white">
+            <span data-count={stat.value}>{stat.value}</span><span class="text-yellow-500">{stat.suffix}</span>
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <a
+    href="#stack"
+    class="anim-fade-in anim-delay-5 mt-16 hidden items-center gap-3 text-sm text-gray-500 transition hover:text-gray-900 md:inline-flex dark:text-gray-400 dark:hover:text-white"
+  >
+    <span
+      class="flex h-9 w-6 justify-center rounded-full border-2 border-current pt-1.5"
+      aria-hidden="true"
+    >
+      <span class="block h-2 w-1 animate-scroll-hint rounded-full bg-current"></span>
+    </span>
+    Desliza para descubrir
+  </a>
 </div>
+
+<style>
+  .hero-letter {
+    animation:
+      letter-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both,
+      shimmer 6s linear infinite;
+  }
+
+  @keyframes letter-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.6em) rotate(8deg) scale(0.8);
+      filter: blur(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) rotate(0) scale(1);
+      filter: blur(0);
+    }
+  }
+</style>

@@ -2,9 +2,10 @@
  const personalImageAlt = "Miguel Ángel"
 ---
 
-<article class="flex flex-col items-center justify-center gap-8 text-gray-700 dark:text-gray-300 md:flex-row">
+<article class="grid items-center gap-12 md:grid-cols-5">
   <div
-    class="[&>p]:mb-4 [&>p>strong]:text-yellow-500 dark:[&>p>strong]:text-yellow-100 [&>p>strong]:font-normal [&>p>strong]:font-mono text-pretty order-2 md:order-1"
+    class="order-2 text-pretty text-lg leading-relaxed text-gray-600 md:order-1 md:col-span-3 dark:text-gray-300 [&>p+p]:mt-5 [&>p>strong]:font-semibold [&>p>strong]:text-gray-900 dark:[&>p>strong]:text-yellow-200"
+    data-reveal
   >
     <p>
       Me llamo Miguel Ángel pero mis amigos me llaman midu. Empecé en la
@@ -30,8 +31,28 @@
     </p>
   </div>
 
-  <img width="200" height="200" src="/me.png" alt={personalImageAlt} class="order-1 object-cover w-64 h-full p-1 md:order-2 rotate-3 lg:p-2 lg:w-64 aspect-square rounded-2xl bg-black/20 dark:bg-yellow-500/5 ring-1 ring-black/70 dark:ring-white/20 " style="object-position: 50% 50%">
-
+  <div class="relative isolate order-1 mx-auto w-64 md:order-2 md:col-span-2 md:w-full md:max-w-[18rem]" data-reveal data-reveal-delay="150">
+    <div
+      class="absolute -inset-4 -z-10 rotate-6 rounded-[2rem] bg-gradient-to-br from-yellow-400/40 via-orange-500/30 to-rose-500/30 blur-2xl"
+      aria-hidden="true"
+    >
+    </div>
+    <!-- Rotation lives on the wrapper because data-tilt owns `transform` on the inner card -->
+    <div class="rotate-3 transition-transform duration-500 hover:rotate-0">
+      <div data-tilt="10" class="relative rounded-3xl bg-gradient-to-br from-yellow-400 via-orange-500 to-rose-500 p-[2px] shadow-2xl">
+        <img
+          width="288"
+          height="288"
+          src="/me.png"
+          alt={personalImageAlt}
+          class="aspect-square w-full rounded-[calc(1.5rem-2px)] bg-gray-100 object-cover dark:bg-gray-900"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="tilt-glare" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
 </article>
 
 {/* FRASES PROHIBIDAS EN VUESTRO PORTFOLIO
