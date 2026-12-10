@@ -1,0 +1,31 @@
+---
+import { profile } from "@/data/profile"
+
+interface Props {
+  class?: string
+  textClass?: string
+}
+
+// Shows profile.avatar when set, otherwise a gradient monogram with the initials.
+const { class: className = "size-20", textClass = "text-2xl" } = Astro.props
+---
+
+{
+  profile.avatar ? (
+    <img
+      class={`${className} rounded-full object-cover`}
+      src={profile.avatar}
+      alt={profile.name}
+      width="160"
+      height="160"
+    />
+  ) : (
+    <div
+      class={`${className} grid place-items-center rounded-full bg-gradient-to-br from-gray-900 to-gray-700 dark:from-white dark:to-gray-300`}
+      role="img"
+      aria-label={profile.name}
+    >
+      <span class={`${textClass} gradient-name font-extrabold tracking-tight`}>{profile.initials}</span>
+    </div>
+  )
+}

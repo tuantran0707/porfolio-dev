@@ -5,7 +5,7 @@ export default {
 	theme: {
 		extend: {
 			fontFamily: {
-				sans: ['"Onest Variable"', 'system-ui', 'sans-serif'],
+				sans: ['"Plus Jakarta Sans Variable"', 'system-ui', 'sans-serif'],
 			},
 			keyframes: {
 				marquee: {

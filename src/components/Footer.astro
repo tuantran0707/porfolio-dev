@@ -1,15 +1,15 @@
 ---
-import HeartFilled from "./icons/HeartFilled.astro"
-import GitHub from "./icons/GitHub.astro"
 import LinkedIn from "./icons/LinkedIn.astro"
 import Mail from "./icons/Mail.astro"
+import Phone from "./icons/Phone.astro"
+import { profile } from "@/data/profile"
 
 const currentYear = new Date().getFullYear()
 
 const socials = [
-  { label: "GitHub", href: "https://github.com/midudev", icon: GitHub },
-  { label: "LinkedIn", href: "https://linkedin.com/in/midudev", icon: LinkedIn },
-  { label: "Email", href: "mailto:miduga@gmail.com", icon: Mail },
+  { label: "LinkedIn", href: profile.linkedin, icon: LinkedIn },
+  { label: "Email", href: `mailto:${profile.email}`, icon: Mail },
+  { label: "Phone", href: `tel:${profile.phone}`, icon: Phone },
 ]
 ---
 
@@ -20,12 +20,22 @@ const socials = [
   >
   </div>
   <div class="flex flex-col items-center justify-between gap-5 md:flex-row">
-    <p class="text-pretty text-center text-sm text-gray-600 md:text-left dark:text-gray-400">
-      &copy; {currentYear}
-      <a href="https://midu.dev/" class="font-medium text-gray-900 hover:text-yellow-600 dark:text-white dark:hover:text-yellow-400">midudev</a>.
-      Hecho con <HeartFilled class="inline size-3.5 text-red-500" aria-label="amor" /> Casi todos los
-      derechos reservados
-    </p>
+    <div class="text-center text-sm text-gray-600 md:text-left dark:text-gray-400">
+      <p>
+        &copy; {currentYear}
+        <span class="font-medium text-gray-900 dark:text-white">{profile.name}</span>. All rights reserved.
+      </p>
+      <p class="mt-1 text-xs text-gray-500 dark:text-gray-500">
+        Design based on
+        <a
+          href="https://github.com/midudev/porfolio.dev"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline decoration-dotted underline-offset-2 hover:text-yellow-600 dark:hover:text-yellow-400"
+        >porfolio.dev by midudev</a>
+        (CC BY-NC 4.0).
+      </p>
+    </div>
     <ul class="flex items-center gap-2">
       {
         socials.map(({ label, href, icon: Icon }) => (

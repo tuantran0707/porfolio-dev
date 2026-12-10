@@ -1,100 +1,57 @@
 ---
- const personalImageAlt = "Miguel Ángel"
+import Avatar from "./Avatar.astro"
+import { profile } from "@/data/profile"
+
+const currentStudy = profile.education.find((e) => e.current)
+
+const facts = [
+  { label: "Based in", value: `${profile.location} ${profile.flag}` },
+  { label: "Focus", value: "Trade & digital marketing" },
+  { label: "Languages", value: "Vietnamese · English (IELTS 6.0)" },
+  ...(currentStudy ? [{ label: "Currently", value: `MBA candidate at ${currentStudy.short}` }] : []),
+]
 ---
 
 <article class="grid items-center gap-12 md:grid-cols-5">
   <div
-    class="order-2 text-pretty text-lg leading-relaxed text-gray-600 md:order-1 md:col-span-3 dark:text-gray-300 [&>p+p]:mt-5 [&>p>strong]:font-semibold [&>p>strong]:text-gray-900 dark:[&>p>strong]:text-yellow-200"
+    class="order-2 text-pretty text-lg leading-relaxed text-gray-600 md:order-1 md:col-span-3 dark:text-gray-300 [&>p+p]:mt-5 [&_strong]:font-semibold [&_strong]:text-gray-900 dark:[&_strong]:text-yellow-200"
     data-reveal
   >
-    <p>
-      Me llamo Miguel Ángel pero mis amigos me llaman midu. Empecé en la
-      programación con un Amstrad, tenía 10 años. Actualmente estoy <strong
-        >liderando equipos de desarrollo en multinacionales</strong
-      >.
-    </p>
-
-    <p>
-      Algunos de mis éxitos incluyen <strong
-        >colaborar con Mozilla para el desarrollo de las primeras apps en su
-        sistema FirefoxOS</strong
-      >. Aunque hoy está desaparecido fue un gran avance en el mundo del
-      desarrollo web.
-    </p>
-
-    <p>
-      Como creador de contenido, <strong
-        >cuento con el canal de habla hispana más visto del mundo en la
-        categoría de <em class="italic">Software & Game Development</em> en Twitch</strong
-      >. Mi objetivo es mejorar la empleabilidad de la comunidad hispana y el
-      acceso a contenido de calidad.
-    </p>
+    {profile.about.map((paragraph) => <p set:html={paragraph} />)}
   </div>
 
-  <div class="relative isolate order-1 mx-auto w-64 md:order-2 md:col-span-2 md:w-full md:max-w-[18rem]" data-reveal data-reveal-delay="150">
+  <div class="relative isolate order-1 mx-auto w-full max-w-sm md:order-2 md:col-span-2" data-reveal data-reveal-delay="150">
     <div
       class="absolute -inset-4 -z-10 rotate-6 rounded-[2rem] bg-gradient-to-br from-yellow-400/40 via-orange-500/30 to-rose-500/30 blur-2xl"
       aria-hidden="true"
     >
     </div>
     <!-- Rotation lives on the wrapper because data-tilt owns `transform` on the inner card -->
-    <div class="rotate-3 transition-transform duration-500 hover:rotate-0">
+    <div class="rotate-2 transition-transform duration-500 hover:rotate-0">
       <div data-tilt="10" class="relative rounded-3xl bg-gradient-to-br from-yellow-400 via-orange-500 to-rose-500 p-[2px] shadow-2xl">
-        <img
-          width="288"
-          height="288"
-          src="/me.png"
-          alt={personalImageAlt}
-          class="aspect-square w-full rounded-[calc(1.5rem-2px)] bg-gray-100 object-cover dark:bg-gray-900"
-          loading="lazy"
-          decoding="async"
-        />
+        <div class="rounded-[calc(1.5rem-2px)] bg-white p-6 dark:bg-[#0d0e13]">
+          <div class="flex items-center gap-4">
+            <Avatar class="size-14" textClass="text-lg" />
+            <div>
+              <p class="font-bold text-gray-900 dark:text-white">{profile.name}</p>
+              <p class="text-sm text-yellow-600 dark:text-yellow-400">{profile.role}</p>
+            </div>
+          </div>
+          <dl class="mt-6 space-y-4 border-t border-black/5 pt-5 dark:border-white/10">
+            {
+              facts.map((fact) => (
+                <div>
+                  <dt class="font-mono text-[11px] uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                    {fact.label}
+                  </dt>
+                  <dd class="mt-0.5 text-sm font-medium text-gray-800 dark:text-gray-200">{fact.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
         <div class="tilt-glare" aria-hidden="true"></div>
       </div>
     </div>
   </div>
 </article>
-
-{/* FRASES PROHIBIDAS EN VUESTRO PORTFOLIO
-
-<p>
-  Mi sueño es encontrar mi primer empleo en el mundo de la programación. Una empresa donde pueda seguir aprendiendo. ❌
-</p>
-
-<p>
-  ❌ Apasionado de la programación desde chekitito. Me encantan los ordenadores y crear páginas web buenas y rápidas con la última tecnología.
-</p>
-
-<p>
-  Trabajo bien en equipo. Siempre estoy aprendiendo cosas nuevas.
-</p>
-
--------------------------------------
-
---------------------------------------
-
-<p>
-  ¡Soy Leo! Estudié Derecho Empresarial y, tras años ejerciendo, me pasé al mundo de la Programación. Desde entonces disfruto creando experiencias web para los usuarios.
-</p>
-
-<p>
-  Entre mis éxitos destaco que durante el Grado Superior, ayudé a mis compañeros a aprender sobre TDD. Me encanta el testing, creo en su importancia, y me gusta compartir mi conocimiento sobre ello.
-</p>
-
-<p>
-  Cuento con experiencia desarrollando aplicaciones móviles, y he creado una iniciativa llamada X para mezclar mis dos pasiones: la programación y el derecho. Ayudando a la sociedad a acceso a una defensa justa.
-</p>
-
----------------------------------------
-
-<p>Me llamo Sara, tengo 25 años y soy de Santiago, Chile 🇨🇱. Terminé mis estudios como Desarrolladora Web. Me encanta enfocarme en la parte del rendimiento, para ofrecer la mejora experiencia al usuario.</p>
-
-<p>
-  Colaboro en la organización del MeetUp local BeerJS donde reunimos a desarrolladores de Santiago para compartir conocimiento y experiencias. El año 2023 hicimos un total de 25 charlas con más de 2000 asistentes.
-</p>
-
-<p>
-  Además de participar activamente en la comunidad, he participado en la Hackathon de Midudev quedando en 3er puesto con mi proyecto _Chatty_, donde usando IA podías interactuar con un PDF. ¡Échale un vistazo!
-</p>
-
-*/}

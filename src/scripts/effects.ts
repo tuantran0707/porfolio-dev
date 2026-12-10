@@ -10,7 +10,7 @@
  *   data-tilt              3D tilt + glare following the pointer
  *   data-spotlight         exposes --mx / --my for a cursor-following glow
  *   data-magnetic          element is gently pulled toward the pointer
- *   data-count="1000"      number counts up when visible
+ *   data-count="1000"      number counts up when visible (data-decimals="1" for 6.0)
  *   data-typewriter='[..]' cycles through a JSON array of words
  *   data-timeline          exposes --progress (0..1) while scrolling through
  *   data-scroll-progress   bar scaled to page scroll
@@ -146,10 +146,16 @@ function initMagnetic(signal: AbortSignal) {
 /* ── Count up numbers ─────────────────────────────────────────────── */
 function initCounters() {
   const elements = document.querySelectorAll<HTMLElement>("[data-count]")
-  const format = (n: number) => new Intl.NumberFormat("es-ES").format(n)
+  const format = (el: HTMLElement, n: number) => {
+    const decimals = Number(el.dataset.decimals) || 0
+    return new Intl.NumberFormat("en-US", {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+    }).format(n)
+  }
 
   if (prefersReducedMotion()) {
-    elements.forEach((el) => (el.textContent = format(Number(el.dataset.count))))
+    elements.forEach((el) => (el.textContent = format(el, Number(el.dataset.count))))
     return
   }
 
@@ -166,7 +172,7 @@ function initCounters() {
         const tick = (now: number) => {
           const t = Math.min((now - start) / duration, 1)
           const eased = 1 - Math.pow(1 - t, 4)
-          el.textContent = format(Math.round(target * eased))
+          el.textContent = format(el, target * eased)
           if (t < 1) requestAnimationFrame(tick)
         }
         requestAnimationFrame(tick)

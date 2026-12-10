@@ -2,8 +2,10 @@
 import MailIcon from "./icons/Mail.astro"
 import LinkedInIcon from "./icons/LinkedIn.astro"
 import ArrowRight from "./icons/ArrowRight.astro"
+import PhoneIcon from "./icons/Phone.astro"
+import { profile } from "@/data/profile"
 
-const email = "miduga@gmail.com"
+const { email } = profile
 ---
 
 <div class="relative isolate overflow-hidden rounded-3xl p-px" data-reveal>
@@ -24,14 +26,14 @@ const email = "miduga@gmail.com"
 
     <div class="relative">
       <p class="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-yellow-600 dark:text-yellow-400">
-        ¿Tienes un proyecto en mente?
+        Get in touch
       </p>
       <h2 class="mx-auto max-w-2xl text-balance text-4xl font-extrabold tracking-tight text-gray-900 md:text-5xl dark:text-white">
-        Hablemos y construyamos algo <span class="gradient-name">increíble</span>
+        Let's build your next <span class="gradient-name">campaign</span> together
       </h2>
       <p class="mx-auto mt-5 max-w-xl text-pretty text-lg text-gray-600 dark:text-gray-400">
-        Cuéntame tu idea y te ayudaré a convertirla en una aplicación web o móvil
-        rápida, accesible y única.
+        Whether it's a product launch, an event or a multi-channel campaign, I'd love
+        to hear about it.
       </p>
 
       <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
@@ -41,11 +43,11 @@ const email = "miduga@gmail.com"
           class="btn-shine group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-yellow-400 to-orange-500 px-7 py-3.5 font-semibold text-black shadow-lg shadow-orange-500/25 hover:shadow-xl hover:shadow-orange-500/40"
         >
           <MailIcon class="size-5" />
-          Escríbeme
+          Email me
           <ArrowRight class="size-4 transition-transform group-hover:translate-x-1" />
         </a>
         <a
-          href="https://linkedin.com/in/midudev"
+          href={profile.linkedin}
           target="_blank"
           rel="noopener noreferrer"
           data-magnetic="0.2"
@@ -53,6 +55,14 @@ const email = "miduga@gmail.com"
         >
           <LinkedInIcon class="size-5" />
           LinkedIn
+        </a>
+        <a
+          href={`tel:${profile.phone}`}
+          data-magnetic="0.2"
+          class="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/70 px-6 py-3.5 font-medium text-gray-800 backdrop-blur hover:border-gray-900 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-white"
+        >
+          <PhoneIcon class="size-5" />
+          {profile.phoneDisplay}
         </a>
       </div>
 
@@ -62,7 +72,7 @@ const email = "miduga@gmail.com"
         class="group mt-8 inline-flex items-center gap-2 rounded-lg px-3 py-1.5 font-mono text-sm text-gray-500 transition hover:bg-black/5 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-white"
       >
         {email}
-        <span class="copy-label rounded bg-black/5 px-1.5 py-0.5 font-sans text-[11px] dark:bg-white/10">Copiar</span>
+        <span class="copy-label rounded bg-black/5 px-1.5 py-0.5 font-sans text-[11px] dark:bg-white/10">Copy</span>
       </button>
       <span class="sr-only" aria-live="polite" data-copy-status></span>
     </div>
@@ -80,16 +90,16 @@ const email = "miduga@gmail.com"
     button.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(button.dataset.copyEmail ?? "")
-        label.textContent = "¡Copiado!"
+        label.textContent = "Copied!"
         label.classList.add("bg-emerald-500/15", "text-emerald-600", "dark:text-emerald-300")
-        if (status) status.textContent = "Email copiado al portapapeles"
+        if (status) status.textContent = "Email copied to clipboard"
       } catch {
         window.location.href = `mailto:${button.dataset.copyEmail}`
         return
       }
       clearTimeout(timeout)
       timeout = window.setTimeout(() => {
-        label.textContent = "Copiar"
+        label.textContent = "Copy"
         label.classList.remove("bg-emerald-500/15", "text-emerald-600", "dark:text-emerald-300")
         if (status) status.textContent = ""
       }, 2000)

@@ -1,9 +1,11 @@
 ---
 import ExperienceItem from "./ExperienceItem.astro"
-import experience from "@/data/experience.json"
+import { profile } from "@/data/profile"
+
+const { experience } = profile
 ---
 
-<ol class="timeline relative" data-timeline aria-label="Experiencia laboral">
+<ol class="timeline relative" data-timeline aria-label="Work experience">
   {
     experience.map((exp, i) => (
       <li data-reveal data-reveal-delay={i * 80}>

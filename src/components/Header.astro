@@ -1,11 +1,16 @@
 ---
 import ThemeToggle from "./ThemeToggle.astro"
 
+import { profile } from "@/data/profile"
+
+// `compact: true` items are hidden on small screens to keep the pill on one line.
 const navItems = [
-  { title: "Experiencia", section: "experiencia", url: "/#experiencia" },
-  { title: "Proyectos", section: "proyectos", url: "/#proyectos" },
-  { title: "Sobre mí", section: "sobre-mi", url: "/#sobre-mi" },
-  { title: "Contacto", section: "contacto", url: "/#contacto" },
+  { title: "Experience", section: "experience", url: "/#experience", compact: false },
+  { title: "Projects", section: "projects", url: "/#projects", compact: false },
+  { title: "About", section: "about", url: "/#about", compact: true },
+  { title: "Education", section: "education", url: "/#education", compact: true },
+  { title: "Certificates", section: "certificates", url: "/#certificates", compact: false },
+  { title: "Contact", section: "contact", url: "/#contact", compact: false },
 ]
 ---
 
@@ -15,14 +20,14 @@ const navItems = [
 >
   <nav
     class="header-nav anim-fade-in relative flex items-center gap-x-0.5 rounded-full border border-transparent px-2 py-1.5 text-sm font-medium text-gray-600 transition-all duration-500 dark:text-gray-300"
-    aria-label="Navegación principal"
+    aria-label="Main navigation"
   >
     <a
       href="/"
       class="mr-1 hidden size-8 place-items-center rounded-full bg-gradient-to-br from-yellow-400 to-orange-500 text-xs font-black text-black shadow-md shadow-orange-500/20 transition hover:scale-110 sm:grid"
-      aria-label="Inicio"
+      aria-label="Home"
     >
-      md
+      {profile.initials}
     </a>
 
     <span
@@ -33,7 +38,10 @@ const navItems = [
     {
       navItems.map((link) => (
         <a
-          class="nav-link relative z-10 block rounded-full px-2 py-1.5 text-xs transition-colors duration-200 hover:text-gray-900 sm:px-3 sm:text-sm dark:hover:text-white"
+          class:list={[
+            "nav-link relative z-10 rounded-full px-2 py-1.5 text-xs transition-colors duration-200 hover:text-gray-900 sm:px-3 sm:text-sm dark:hover:text-white",
+            link.compact ? "hidden md:block" : "block",
+          ]}
           data-nav-section={link.section}
           href={link.url}
         >
@@ -64,7 +72,8 @@ const navItems = [
     let active: HTMLAnchorElement | null = null
 
     const moveIndicator = (target: HTMLElement | null) => {
-      if (!target) {
+      // Links hidden on small screens have no width; hide the pill instead of collapsing it.
+      if (!target || target.offsetWidth === 0) {
         indicator.style.opacity = "0"
         return
       }

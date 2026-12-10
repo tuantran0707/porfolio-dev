@@ -1,27 +1,27 @@
-# 👨🏻‍💻 Porfolio para programadores y desarrolladores
+# Nguyễn Thị Anh Thư — Portfolio
 
-<div align="center">
-<a href="https://porfolio.dev/">
-<img src="./public/porfolio.webp">
-</a>
-<p></p>
-</div>
+Personal portfolio of **Nguyễn Thị Anh Thư**, Marketing Executive based in Ho Chi Minh City.
 
-<div align="center">
+Built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com).
 
-![Astro Badge](https://img.shields.io/badge/Astro-FF3E00?logo=astro&logoColor=fff&style=flat)
-![Tailwind CSS Badge](https://img.shields.io/badge/Tailwind%20CSS-06B6D4?logo=tailwindcss&logoColor=fff&style=flat)
-![GitHub stars](https://img.shields.io/github/stars/midudev/porfolio.dev)
-![GitHub PRs](https://img.shields.io/github/issues-pr/midudev/porfolio.dev)
-![GitHub forks](https://img.shields.io/github/forks/midudev/porfolio.dev)
-![GitHub issues](https://img.shields.io/github/issues/midudev/porfolio.dev)
+## Editing content
 
-</div>
+All personal content (profile, skills, experience, projects, education and certificates) lives in
+[`src/data/profile.ts`](src/data/profile.ts). Components only render that data.
 
-## 🫂 Contribuidores
+- Certificate files are in `public/certificates/`, with preview images in `public/certificates/previews/`.
+- To use a photo instead of the initials avatar, add the image to `public/` and set `avatar` in `profile.ts`.
+- Update `site` in `astro.config.mjs` if the production domain changes.
 
-<a href="https://github.com/midudev/porfolio.dev/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=midudev/porfolio.dev" />
-</a>
+## Development
 
-<p></p>
+```sh
+pnpm install
+pnpm dev       # http://localhost:4321
+pnpm build     # type-check + production build into dist/
+```
+
+## Credits
+
+Design based on [porfolio.dev](https://github.com/midudev/porfolio.dev) by midudev,
+licensed under [CC BY-NC 4.0](LICENSE.md).

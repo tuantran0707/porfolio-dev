@@ -1,26 +1,16 @@
 ---
+import Avatar from "@/components/Avatar.astro"
 import Badge from "@/components/Badge.astro"
-import GitHubIcon from "@/components/icons/GitHub.astro"
 import LinkedInIcon from "@/components/icons/LinkedIn.astro"
 import MailIcon from "@/components/icons/Mail.astro"
-import SparklesIcon from "@/components/icons/Sparkles.astro"
+import PhoneIcon from "@/components/icons/Phone.astro"
 import ArrowRight from "@/components/icons/ArrowRight.astro"
 import SocialPill from "@/components/SocialPill.astro"
+import { profile } from "@/data/profile"
 
-const personalImageAlt = "Miguel Ángel"
-const name = "midudev"
-const roles = [
-  "Ingeniero de Software",
-  "Creador de Contenido",
-  "Frontend Architect",
-  "Desarrollador Web",
-]
-
-const stats = [
-  { value: 15, suffix: "+", label: "Años de experiencia" },
-  { value: 1, suffix: "M+", label: "Visitas en un mes a AdventJS" },
-  { value: 50, suffix: "K+", label: "Retos completados" },
-]
+const { roles, summary, stats } = profile.hero
+// Non-breaking spaces keep word gaps inside the per-letter inline-block spans.
+const letters = profile.shortName.split("").map((c) => (c === " " ? "\u00a0" : c))
 ---
 
 <div class="relative w-full">
@@ -32,40 +22,37 @@ const stats = [
         aria-hidden="true"
       >
       </div>
-      <div class="relative rounded-full p-[2px]">
+      <div class="relative rounded-full p-[3px]">
         <div
           class="absolute inset-0 animate-spin-slow rounded-full bg-[conic-gradient(from_0deg,#fbbf24,#f97316,#f43f5e,#fbbf24)]"
           aria-hidden="true"
         >
         </div>
-        <img
-          class="relative size-20 rounded-full border-2 border-gray-50 object-cover shadow-2xl dark:border-[#07080b]"
-          src="/midudev.webp"
-          alt={personalImageAlt}
-          width="80"
-          height="80"
-        />
+        <div class="relative rounded-full border-2 border-gray-50 shadow-2xl dark:border-[#07080b]">
+          <Avatar class="size-20" />
+        </div>
       </div>
     </div>
-    <a
-      href="https://linkedin.com/in/midudev"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="flex items-center transition md:justify-center md:hover:scale-105"
-    >
-      <Badge><SparklesIcon class="size-3" /> Disponible para trabajar</Badge>
-    </a>
+    <div class="flex flex-col items-start gap-2">
+      <p class="font-semibold text-gray-900 dark:text-white">{profile.name}</p>
+      <Badge>
+        <span aria-hidden="true">📍</span>
+        {profile.location}
+        <span aria-hidden="true">{profile.flag}</span>
+      </Badge>
+    </div>
   </div>
 
   <h1
     class="text-5xl font-extrabold tracking-tight text-gray-900 sm:text-6xl md:text-7xl dark:text-white"
   >
-    <span class="anim-fade-in anim-delay-1 inline-block">Hey, soy</span>
-    <span class="relative inline-block whitespace-nowrap" aria-label={name}>
+    <span class="anim-fade-in anim-delay-1 inline-block">Hi, I'm</span>
+    <span class="relative inline-block whitespace-nowrap">
+      <span class="sr-only">{profile.shortName}</span>
       {
-        name.split("").map((char, i) => (
+        letters.map((char, i) => (
           <span
-            class="hero-letter gradient-name inline-block"
+            class="hero-letter gradient-name inline-block pb-2"
             style={`animation-delay: ${250 + i * 55}ms, -${(i * 0.35).toFixed(2)}s`}
             aria-hidden="true"
           >
@@ -77,10 +64,9 @@ const stats = [
   </h1>
 
   <p
-    class="anim-fade-in anim-delay-2 mt-5 flex min-h-[2.25rem] items-center text-2xl font-semibold text-gray-700 sm:text-3xl dark:text-gray-200"
-    aria-label={roles.join(", ")}
+    class="anim-fade-in anim-delay-2 mt-3 flex min-h-[2.25rem] items-center text-2xl font-semibold text-gray-700 sm:text-3xl dark:text-gray-200"
   >
-    <span aria-hidden="true" class="text-gray-400 dark:text-gray-500">&gt;&nbsp;</span>
+    <span class="sr-only">{roles.join(", ")}</span>
     <span data-typewriter={JSON.stringify(roles)} aria-hidden="true">{roles[0]}</span>
     <span
       class="ml-0.5 inline-block h-[1.1em] w-[3px] animate-blink rounded-full bg-yellow-500"
@@ -88,34 +74,31 @@ const stats = [
   </p>
 
   <p
-    class="anim-fade-in anim-delay-3 mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-gray-600 sm:text-xl dark:text-gray-400 [&>strong]:font-semibold [&>strong]:text-gray-900 dark:[&>strong]:text-yellow-200"
+    class="anim-fade-in anim-delay-3 mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-gray-600 sm:text-xl dark:text-gray-400"
   >
-    +15 años de experiencia. <strong
-      >Ingeniero de Software y Creador de Contenido sobre Programación</strong
-    > de Barcelona, España 🇪🇸. Especializado en el desarrollo de aplicaciones web
-    únicas.
+    {summary}
   </p>
 
   <nav
     class="anim-fade-in anim-delay-4 mt-10 flex flex-wrap items-center gap-3"
-    aria-label="Redes sociales y contacto"
+    aria-label="Contact links"
   >
     <a
-      href="mailto:miduga@gmail.com"
+      href={`mailto:${profile.email}`}
       data-magnetic="0.25"
       class="btn-shine group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-yellow-400 to-orange-500 px-6 py-3 font-semibold text-black shadow-lg shadow-orange-500/25 transition-shadow hover:shadow-xl hover:shadow-orange-500/40"
     >
       <MailIcon class="size-5" />
-      Contáctame
+      Get in touch
       <ArrowRight class="size-4 transition-transform group-hover:translate-x-1" />
     </a>
-    <SocialPill href="https://linkedin.com/in/midudev" data-magnetic="0.2">
+    <SocialPill href={profile.linkedin} data-magnetic="0.2">
       <LinkedInIcon class="size-5" />
       LinkedIn
     </SocialPill>
-    <SocialPill href="https://github.com/midudev" data-magnetic="0.2">
-      <GitHubIcon class="size-5" />
-      GitHub
+    <SocialPill href={`tel:${profile.phone}`} data-magnetic="0.2">
+      <PhoneIcon class="size-5" />
+      Call me
     </SocialPill>
   </nav>
 
@@ -129,7 +112,10 @@ const stats = [
             {stat.label}
           </dt>
           <dd class="order-1 text-3xl font-bold tracking-tight text-gray-900 tabular-nums sm:text-4xl dark:text-white">
-            <span data-count={stat.value}>{stat.value}</span><span class="text-yellow-500">{stat.suffix}</span>
+            {stat.prefix && <span class="text-yellow-500">{stat.prefix}</span>}<span
+              data-count={stat.value}
+              data-decimals={stat.decimals}
+            >{stat.value.toFixed(stat.decimals)}</span>{stat.suffix && <span class="text-yellow-500">{stat.suffix}</span>}
           </dd>
         </div>
       ))
@@ -137,7 +123,7 @@ const stats = [
   </dl>
 
   <a
-    href="#stack"
+    href="#skills"
     class="anim-fade-in anim-delay-5 mt-16 hidden items-center gap-3 text-sm text-gray-500 transition hover:text-gray-900 md:inline-flex dark:text-gray-400 dark:hover:text-white"
   >
     <span
@@ -146,7 +132,7 @@ const stats = [
     >
       <span class="block h-2 w-1 animate-scroll-hint rounded-full bg-current"></span>
     </span>
-    Desliza para descubrir
+    Scroll to explore
   </a>
 </div>
 

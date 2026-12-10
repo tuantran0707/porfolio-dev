@@ -1,5 +1,7 @@
 ---
-import stack from "@/data/stack.json"
+import { profile } from "@/data/profile"
+
+const stack = profile.skills
 
 // Two rows scrolling in opposite directions; each list is duplicated for a seamless loop.
 const half = Math.ceil(stack.length / 2)

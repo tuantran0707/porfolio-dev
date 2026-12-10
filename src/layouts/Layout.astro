@@ -1,8 +1,9 @@
 ---
-import "@fontsource-variable/onest";
+import "@fontsource-variable/plus-jakarta-sans";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { ViewTransitions } from "astro:transitions";
+import { profile } from "@/data/profile";
 
 interface Props {
   title: string;
@@ -11,41 +12,46 @@ interface Props {
   canonical?: string;
 }
 
+const siteUrl = Astro.site?.toString() ?? Astro.url.origin;
+
 const {
   description,
   title,
-  image = "/porfolio.webp",
-  canonical = Astro.url.href,
+  image = "/og.png",
+  canonical = new URL(Astro.url.pathname, siteUrl).toString(),
 } = Astro.props;
 
-const siteUrl = "https://porfolio.dev";
 const ogImage = new URL(image, siteUrl).toString();
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Miguel Ángel Durán",
+  name: profile.name,
+  alternateName: "Nguyen Thi Anh Thu",
   url: siteUrl,
-  sameAs: [
-    "https://linkedin.com/in/midudev",
-    "https://github.com/midudev",
-    "https://twitter.com/midudev",
-  ],
-  jobTitle: "Ingeniero de Software y Creador de Contenido",
-  worksFor: {
-    "@type": "Organization",
-    name: "Freelance",
+  email: `mailto:${profile.email}`,
+  jobTitle: profile.role,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Ho Chi Minh City",
+    addressCountry: "VN",
   },
+  sameAs: [profile.linkedin],
+  alumniOf: profile.education.map((e) => ({
+    "@type": "CollegeOrUniversity",
+    name: e.institution,
+  })),
+  knowsLanguage: ["vi", "en"],
 };
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="author" content="Miguel Ángel Durán" />
+    <meta name="author" content={profile.name} />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#f9fafb" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#07080b" media="(prefers-color-scheme: dark)" />
@@ -54,20 +60,18 @@ const jsonLd = {
     <link rel="canonical" href={canonical} />
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="profile" />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:locale" content="es_ES" />
-    <meta property="og:site_name" content="midudev · Porfolio" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content={`${profile.name} · Portfolio`} />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@midudev" />
-    <meta name="twitter:creator" content="@midudev" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
@@ -137,7 +141,7 @@ const jsonLd = {
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-yellow-400 focus:px-4 focus:py-2 focus:text-black"
     >
-      Saltar al contenido
+      Skip to content
     </a>
 
     <Header />
@@ -149,7 +153,7 @@ const jsonLd = {
       type="button"
       data-back-to-top
       class="back-to-top fixed bottom-6 right-6 z-40 grid size-11 place-items-center rounded-full border border-black/10 bg-white/80 text-gray-700 shadow-lg backdrop-blur-md transition hover:-translate-y-1 hover:border-yellow-400/60 hover:text-yellow-600 dark:border-white/10 dark:bg-gray-900/80 dark:text-gray-200 dark:hover:text-yellow-400"
-      aria-label="Volver arriba"
+      aria-label="Back to top"
     >
       <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 19V5" /><path d="m5 12 7-7 7 7" />
@@ -169,7 +173,7 @@ const jsonLd = {
       }
 
       html {
-        font-family: "Onest Variable", system-ui, sans-serif;
+        font-family: "Plus Jakarta Sans Variable", system-ui, sans-serif;
         scroll-behavior: smooth;
         scroll-padding-top: 5rem;
       }

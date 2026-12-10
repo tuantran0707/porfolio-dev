@@ -3,61 +3,85 @@ import Layout from "@/layouts/Layout.astro"
 
 import AboutMe from "@/components/AboutMe.astro"
 import Briefcase from "@/components/icons/Briefcase.astro"
-import Code from "@/components/icons/Code.astro"
-import CodeDots from "@/components/icons/CodeDots.astro"
+import Certificates from "@/components/Certificates.astro"
 import Contact from "@/components/Contact.astro"
+import Education from "@/components/Education.astro"
 import Experience from "@/components/Experience.astro"
-import UserHeart from "@/components/icons/UserHeart.astro"
+import Hero from "@/components/Hero.astro"
 import Projects from "@/components/Projects.astro"
 import SectionContainer from "@/components/SectionContainer.astro"
+import Sparkles from "@/components/icons/Sparkles.astro"
 import StackMarquee from "@/components/StackMarquee.astro"
-import Hero from "@/components/Hero.astro"
 import TitleSection from "@/components/TitleSection.astro"
+import UserHeart from "@/components/icons/UserHeart.astro"
+import { profile } from "@/data/profile"
 ---
 
-<Layout
-  title="Porfolio de midudev - Desarrollador y Programador Web con 15 años de experiencia"
-  description="Contrata a midudev para crear tu aplicación web o móvil. Desarrollador Web y Creador de Contenido. Especializado en crear aplicaciones únicas."
->
+<Layout title={profile.seo.title} description={profile.seo.description}>
   <main id="main" class="px-4">
     <SectionContainer class="flex min-h-[100svh] items-center pb-16 pt-32">
       <Hero />
     </SectionContainer>
 
     <div class="space-y-32">
-      <SectionContainer id="stack">
-        <TitleSection eyebrow="Stack">
-          <Code class="size-8" />
-          Tecnologías
+      <SectionContainer id="skills">
+        <TitleSection eyebrow="Toolkit">
+          <Sparkles class="size-8" />
+          Skills
         </TitleSection>
         <StackMarquee />
       </SectionContainer>
 
-      <SectionContainer id="experiencia">
-        <TitleSection eyebrow="Trayectoria">
+      <SectionContainer id="experience">
+        <TitleSection eyebrow="Career">
           <Briefcase class="size-8" />
-          Experiencia laboral
+          Work Experience
         </TitleSection>
         <Experience />
       </SectionContainer>
 
-      <SectionContainer id="proyectos">
-        <TitleSection eyebrow="Trabajo seleccionado">
-          <CodeDots class="size-7" />
-          Proyectos
+      <SectionContainer id="projects">
+        <TitleSection eyebrow="Selected work">
+          <svg class="size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8a3 3 0 0 1 0 6" /><path d="M10 8v11a1 1 0 0 1 -1 1h-1a1 1 0 0 1 -1 -1v-5" />
+            <path d="M12 8h0l4.524 -3.77a.9 .9 0 0 1 1.476 .692v12.156a.9 .9 0 0 1 -1.476 .692l-4.524 -3.77h-8a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h8" />
+          </svg>
+          Featured Projects
         </TitleSection>
         <Projects />
       </SectionContainer>
 
-      <SectionContainer id="sobre-mi">
-        <TitleSection eyebrow="Quién soy">
+      <SectionContainer id="about">
+        <TitleSection eyebrow="Who I am">
           <UserHeart class="size-8" />
-          Sobre mí
+          About Me
         </TitleSection>
         <AboutMe />
       </SectionContainer>
 
-      <SectionContainer id="contacto">
+      <SectionContainer id="education">
+        <TitleSection eyebrow="Academic background">
+          <svg class="size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 9l-10 -4l-10 4l10 4l10 -4v6" /><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4" />
+          </svg>
+          Education
+        </TitleSection>
+        <Education />
+      </SectionContainer>
+
+      <SectionContainer id="certificates">
+        <TitleSection eyebrow="Continuous learning">
+          <svg class="size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 15m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /><path d="M13 17.5v4.5l2 -1.5l2 1.5v-4.5" />
+            <path d="M10 19h-5a2 2 0 0 1 -2 -2v-10c0 -1.1 .9 -2 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -1 1.73" />
+            <path d="M6 9l12 0" /><path d="M6 12l3 0" /><path d="M6 15l2 0" />
+          </svg>
+          Certificates
+        </TitleSection>
+        <Certificates />
+      </SectionContainer>
+
+      <SectionContainer id="contact">
         <Contact />
       </SectionContainer>
     </div>
