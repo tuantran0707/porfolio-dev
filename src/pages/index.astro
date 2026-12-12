@@ -2,88 +2,54 @@
 import Layout from "@/layouts/Layout.astro"
 
 import AboutMe from "@/components/AboutMe.astro"
-import Briefcase from "@/components/icons/Briefcase.astro"
 import Certificates from "@/components/Certificates.astro"
 import Contact from "@/components/Contact.astro"
+import EditorialSection from "@/components/EditorialSection.astro"
 import Education from "@/components/Education.astro"
-import Experience from "@/components/Experience.astro"
+import FeaturedCampaigns from "@/components/FeaturedCampaigns.astro"
 import Hero from "@/components/Hero.astro"
-import Projects from "@/components/Projects.astro"
-import SectionContainer from "@/components/SectionContainer.astro"
-import Sparkles from "@/components/icons/Sparkles.astro"
+import Impact from "@/components/Impact.astro"
+import Journey from "@/components/Journey.astro"
 import StackMarquee from "@/components/StackMarquee.astro"
-import TitleSection from "@/components/TitleSection.astro"
-import UserHeart from "@/components/icons/UserHeart.astro"
 import { profile } from "@/data/profile"
 ---
 
 <Layout title={profile.seo.title} description={profile.seo.description}>
-  <main id="main" class="px-4">
-    <SectionContainer class="flex min-h-[100svh] items-center pb-16 pt-32">
-      <Hero />
-    </SectionContainer>
+  <main id="main">
+    <Hero />
 
-    <div class="space-y-32">
-      <SectionContainer id="skills">
-        <TitleSection eyebrow="Toolkit">
-          <Sparkles class="size-8" />
-          Skills
-        </TitleSection>
+    <div class="space-y-32 pt-28 md:space-y-40">
+      <EditorialSection id="impact" eyebrow="Results" title="In Numbers" intro="A few outcomes from campaigns, events and content I've worked on.">
+        <Impact />
+      </EditorialSection>
+
+      <EditorialSection id="journey" eyebrow="Experience" title="The Journey" intro="Four years across banking, audit & consulting, technology and real estate.">
+        <Journey />
+      </EditorialSection>
+
+      <EditorialSection id="campaigns" eyebrow="Selected work" title="Featured Campaigns" intro="Projects I'm proud of — from digital-banking launches to B2B events.">
+        <FeaturedCampaigns />
+      </EditorialSection>
+
+      <EditorialSection id="skills" eyebrow="Toolkit" title="Skills & Tools">
         <StackMarquee />
-      </SectionContainer>
+      </EditorialSection>
 
-      <SectionContainer id="experience">
-        <TitleSection eyebrow="Career">
-          <Briefcase class="size-8" />
-          Work Experience
-        </TitleSection>
-        <Experience />
-      </SectionContainer>
-
-      <SectionContainer id="projects">
-        <TitleSection eyebrow="Selected work">
-          <svg class="size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 8a3 3 0 0 1 0 6" /><path d="M10 8v11a1 1 0 0 1 -1 1h-1a1 1 0 0 1 -1 -1v-5" />
-            <path d="M12 8h0l4.524 -3.77a.9 .9 0 0 1 1.476 .692v12.156a.9 .9 0 0 1 -1.476 .692l-4.524 -3.77h-8a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h8" />
-          </svg>
-          Featured Projects
-        </TitleSection>
-        <Projects />
-      </SectionContainer>
-
-      <SectionContainer id="about">
-        <TitleSection eyebrow="Who I am">
-          <UserHeart class="size-8" />
-          About Me
-        </TitleSection>
+      <EditorialSection id="about" eyebrow="Who I am" title="About Me">
         <AboutMe />
-      </SectionContainer>
+      </EditorialSection>
 
-      <SectionContainer id="education">
-        <TitleSection eyebrow="Academic background">
-          <svg class="size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M22 9l-10 -4l-10 4l10 4l10 -4v6" /><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4" />
-          </svg>
-          Education
-        </TitleSection>
+      <EditorialSection id="education" eyebrow="Academic" title="Education">
         <Education />
-      </SectionContainer>
+      </EditorialSection>
 
-      <SectionContainer id="certificates">
-        <TitleSection eyebrow="Continuous learning">
-          <svg class="size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M15 15m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /><path d="M13 17.5v4.5l2 -1.5l2 1.5v-4.5" />
-            <path d="M10 19h-5a2 2 0 0 1 -2 -2v-10c0 -1.1 .9 -2 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -1 1.73" />
-            <path d="M6 9l12 0" /><path d="M6 12l3 0" /><path d="M6 15l2 0" />
-          </svg>
-          Certificates
-        </TitleSection>
+      <EditorialSection id="certificates" eyebrow="Continuous learning" title="Certificates">
         <Certificates />
-      </SectionContainer>
+      </EditorialSection>
 
-      <SectionContainer id="contact">
+      <section id="contact" class="mx-auto w-full max-w-6xl scroll-mt-24 px-5">
         <Contact />
-      </SectionContainer>
+      </section>
     </div>
   </main>
 </Layout>

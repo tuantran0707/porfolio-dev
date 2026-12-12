@@ -13,6 +13,7 @@
  *   data-count="1000"      number counts up when visible (data-decimals="1" for 6.0)
  *   data-typewriter='[..]' cycles through a JSON array of words
  *   data-timeline          exposes --progress (0..1) while scrolling through
+ *   data-parallax="0.1"    vertical parallax relative to the viewport centre
  *   data-scroll-progress   bar scaled to page scroll
  *   data-back-to-top       shown after scrolling, scrolls to top on click
  *   data-cursor            custom cursor follower ring
@@ -230,6 +231,9 @@ function initScrollEffects(signal: AbortSignal) {
   const bar = document.querySelector<HTMLElement>("[data-scroll-progress]")
   const backToTop = document.querySelector<HTMLElement>("[data-back-to-top]")
   const timelines = document.querySelectorAll<HTMLElement>("[data-timeline]")
+  const parallax = prefersReducedMotion()
+    ? []
+    : [...document.querySelectorAll<HTMLElement>("[data-parallax]")]
 
   let ticking = false
   const update = () => {
@@ -240,6 +244,14 @@ function initScrollEffects(signal: AbortSignal) {
 
     if (bar) bar.style.transform = `scaleX(${progress})`
     backToTop?.classList.toggle("is-visible", scrollTop > window.innerHeight * 0.8)
+
+    // Uses the `translate` property so it composes with Tailwind `transform` utilities.
+    parallax.forEach((el) => {
+      const speed = Number(el.dataset.parallax) || 0
+      const rect = el.getBoundingClientRect()
+      const offset = rect.top + rect.height / 2 - window.innerHeight / 2
+      el.style.translate = `0 ${(offset * speed).toFixed(1)}px`
+    })
 
     const anchor = window.innerHeight * 0.55
     timelines.forEach((timeline) => {

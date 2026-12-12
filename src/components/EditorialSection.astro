@@ -1,0 +1,38 @@
+---
+/**
+ * Editorial section: big orange uppercase title in a sticky left column,
+ * content on the right (stacked on small screens).
+ */
+interface Props {
+  id: string
+  title: string
+  eyebrow?: string
+  intro?: string
+  /** Full-width content below the title instead of the two-column layout. */
+  wide?: boolean
+}
+
+const { id, title, eyebrow, intro, wide = false } = Astro.props
+---
+
+<section id={id} class="mx-auto w-full max-w-6xl scroll-mt-24 px-5">
+  <div class:list={["grid gap-10", !wide && "lg:grid-cols-[17rem_1fr] lg:gap-14"]}>
+    <header class:list={[!wide && "lg:sticky lg:top-28 lg:self-start"]} data-reveal>
+      {
+        eyebrow && (
+          <p class="mb-3 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.25em] text-ink/50 dark:text-white/40">
+            <span class="h-px w-8 bg-current" aria-hidden="true" />
+            {eyebrow}
+          </p>
+        )
+      }
+      <h2 class="font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-tight text-brand sm:text-5xl">
+        {title}
+      </h2>
+      {intro && <p class="mt-4 max-w-sm text-pretty text-ink/60 dark:text-white/55">{intro}</p>}
+    </header>
+    <div class="min-w-0">
+      <slot />
+    </div>
+  </div>
+</section>

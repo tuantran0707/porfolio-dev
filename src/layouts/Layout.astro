@@ -1,5 +1,6 @@
 ---
 import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/bricolage-grotesque";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { ViewTransitions } from "astro:transitions";
@@ -53,8 +54,8 @@ const jsonLd = {
     <meta name="description" content={description} />
     <meta name="author" content={profile.name} />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#f9fafb" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#07080b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f3ebe0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#100c0a" media="(prefers-color-scheme: dark)" />
 
     <!-- Canonical -->
     <link rel="canonical" href={canonical} />
@@ -103,15 +104,15 @@ const jsonLd = {
     <ViewTransitions />
   </head>
 
-  <body class="relative overflow-x-hidden text-gray-900 antialiased selection:bg-yellow-400/30 dark:text-white/90">
+  <body class="relative overflow-x-hidden text-ink antialiased selection:bg-brand/30 dark:text-white/90">
     <!-- ── Background layers ─────────────────────────────────────── -->
-    <div class="pointer-events-none fixed inset-0 z-[-3] bg-gray-50 dark:bg-[#07080b]" aria-hidden="true"></div>
+    <div class="pointer-events-none fixed inset-0 z-[-3] bg-cream dark:bg-night" aria-hidden="true"></div>
 
     <!-- Aurora blobs -->
     <div class="pointer-events-none fixed inset-0 z-[-2] overflow-hidden" aria-hidden="true">
-      <div class="aurora-blob left-[-10%] top-[-20%] size-[42rem] bg-yellow-400/25 dark:bg-yellow-500/[0.13]"></div>
-      <div class="aurora-blob right-[-15%] top-[-10%] size-[36rem] bg-orange-400/20 dark:bg-orange-600/[0.12] [animation-delay:-7s]"></div>
-      <div class="aurora-blob left-[30%] top-[25%] size-[30rem] bg-rose-300/20 dark:bg-fuchsia-700/[0.08] [animation-delay:-14s]"></div>
+      <div class="aurora-blob left-[-10%] top-[-20%] size-[42rem] bg-brand/[0.12] dark:bg-brand/[0.10]"></div>
+      <div class="aurora-blob right-[-15%] top-[-10%] size-[36rem] bg-orange-300/20 dark:bg-orange-700/[0.10] [animation-delay:-7s]"></div>
+      <div class="aurora-blob left-[30%] top-[25%] size-[30rem] bg-rose-200/25 dark:bg-rose-800/[0.07] [animation-delay:-14s]"></div>
     </div>
 
     <!-- Dot grid, fading out toward the bottom -->
@@ -132,14 +133,14 @@ const jsonLd = {
     <!-- Scroll progress -->
     <div
       data-scroll-progress
-      class="fixed inset-x-0 top-0 z-50 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-yellow-400 via-orange-500 to-rose-500"
+      class="fixed inset-x-0 top-0 z-50 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-brand-soft via-brand to-rose-500"
       aria-hidden="true"
     >
     </div>
 
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-yellow-400 focus:px-4 focus:py-2 focus:text-black"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-black"
     >
       Skip to content
     </a>
@@ -152,7 +153,7 @@ const jsonLd = {
     <button
       type="button"
       data-back-to-top
-      class="back-to-top fixed bottom-6 right-6 z-40 grid size-11 place-items-center rounded-full border border-black/10 bg-white/80 text-gray-700 shadow-lg backdrop-blur-md transition hover:-translate-y-1 hover:border-yellow-400/60 hover:text-yellow-600 dark:border-white/10 dark:bg-gray-900/80 dark:text-gray-200 dark:hover:text-yellow-400"
+      class="back-to-top fixed bottom-6 right-6 z-40 grid size-11 place-items-center rounded-full border border-black/10 bg-white/80 text-ink/80 shadow-lg backdrop-blur-md transition hover:-translate-y-1 hover:border-brand/60 hover:text-brand dark:border-white/10 dark:bg-night-100/80 dark:text-white/80 dark:hover:text-brand-soft"
       aria-label="Back to top"
     >
       <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -198,11 +199,11 @@ const jsonLd = {
         background-clip: content-box;
       }
       ::-webkit-scrollbar-thumb:hover {
-        background-color: rgba(251, 191, 36, 0.6);
+        background-color: rgba(242, 106, 27, 0.6);
       }
 
       :focus-visible {
-        outline: 2px solid rgb(251 191 36);
+        outline: 2px solid #f26a1b;
         outline-offset: 3px;
         border-radius: 6px;
       }
@@ -246,14 +247,14 @@ const jsonLd = {
         transition: opacity 0.6s ease;
         background: radial-gradient(
           600px circle at var(--cx, 50%) var(--cy, 30%),
-          rgba(251, 191, 36, 0.09),
+          rgba(242, 106, 27, 0.09),
           transparent 45%
         );
       }
       .dark .cursor-glow {
         background: radial-gradient(
           600px circle at var(--cx, 50%) var(--cy, 30%),
-          rgba(251, 191, 36, 0.06),
+          rgba(242, 106, 27, 0.06),
           transparent 45%
         );
       }
@@ -277,7 +278,7 @@ const jsonLd = {
         position: absolute;
         inset: 0;
         border-radius: 9999px;
-        border: 1.5px solid rgba(245, 158, 11, 0.7);
+        border: 1.5px solid rgba(242, 106, 27, 0.7);
         transition:
           transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
           background-color 0.25s ease,
@@ -288,8 +289,8 @@ const jsonLd = {
       }
       .cursor-ring.is-hovering::after {
         transform: scale(1.6);
-        background-color: rgba(251, 191, 36, 0.12);
-        border-color: rgba(251, 191, 36, 0.4);
+        background-color: rgba(242, 106, 27, 0.12);
+        border-color: rgba(242, 106, 27, 0.4);
       }
       .cursor-ring.is-pressed::after {
         transform: scale(0.8);
@@ -363,11 +364,11 @@ const jsonLd = {
       .gradient-name {
         background: linear-gradient(
           90deg,
-          #f59e0b 0%,
+          #f26a1b 0%,
           #f97316 25%,
           #f43f5e 50%,
           #f97316 75%,
-          #f59e0b 100%
+          #f26a1b 100%
         );
         background-size: 200% auto;
         -webkit-background-clip: text;
@@ -427,7 +428,7 @@ const jsonLd = {
         transition: opacity 0.4s ease;
         background: radial-gradient(
           320px circle at var(--mx, 50%) var(--my, 50%),
-          rgba(251, 191, 36, 0.9),
+          rgba(242, 106, 27, 0.9),
           transparent 45%
         );
       }
@@ -436,11 +437,11 @@ const jsonLd = {
         isolation: isolate;
         height: 100%;
         border-radius: calc(var(--radius) - 1px);
-        background: rgba(255, 255, 255, 0.82);
+        background: rgba(255, 253, 249, 0.85);
         backdrop-filter: blur(12px);
       }
       .dark .spotlight-inner {
-        background: rgba(13, 14, 19, 0.9);
+        background: rgba(26, 21, 18, 0.92);
       }
       .spotlight-inner::before {
         content: "";
@@ -453,7 +454,7 @@ const jsonLd = {
         transition: opacity 0.4s ease;
         background: radial-gradient(
           500px circle at var(--mx, 50%) var(--my, 50%),
-          rgba(251, 191, 36, 0.1),
+          rgba(242, 106, 27, 0.1),
           transparent 45%
         );
       }

@@ -1,158 +1,193 @@
 ---
-import Avatar from "@/components/Avatar.astro"
-import Badge from "@/components/Badge.astro"
-import LinkedInIcon from "@/components/icons/LinkedIn.astro"
-import MailIcon from "@/components/icons/Mail.astro"
-import PhoneIcon from "@/components/icons/Phone.astro"
-import ArrowRight from "@/components/icons/ArrowRight.astro"
-import SocialPill from "@/components/SocialPill.astro"
 import { profile } from "@/data/profile"
+import ArrowRight from "@/components/icons/ArrowRight.astro"
+import MailIcon from "@/components/icons/Mail.astro"
+import LinkedInIcon from "@/components/icons/LinkedIn.astro"
 
-const { roles, summary, stats } = profile.hero
-// Non-breaking spaces keep word gaps inside the per-letter inline-block spans.
-const letters = profile.shortName.split("").map((c) => (c === " " ? "\u00a0" : c))
+const { headline, intro, marquee } = profile.hero
+
+// "**text**" → highlighted span. Content is our own static data.
+const introHtml = intro.replace(
+  /\*\*(.+?)\*\*/g,
+  '<strong class="font-semibold text-brand">$1</strong>'
+)
+
+// Words for the circular sticker on the portrait.
+const ringText = "GROWTH MARKETING • CAMPAIGNS • EVENTS • "
 ---
 
-<div class="relative w-full">
-  <div class="anim-fade-in mb-8 flex items-center gap-4">
-    <!-- Avatar with rotating gradient ring -->
-    <div class="relative flex-shrink-0">
+<section
+  id="top"
+  class="hero relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-cream text-ink dark:bg-night-50 dark:text-white"
+>
+  <!-- Soft paper glow -->
+  <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+    <div class="absolute left-1/2 top-1/3 size-[46rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand/10 blur-[120px] dark:bg-brand/[0.12]"></div>
+  </div>
+
+  <div
+    class="mx-auto grid w-full max-w-6xl flex-1 items-center gap-10 px-5 pb-10 pt-28 lg:grid-cols-[1fr_minmax(0,24rem)_1fr] lg:gap-12 lg:pt-24"
+  >
+    <!-- Left: name, relocation sticker, about -->
+    <div class="order-1 flex flex-col items-start gap-6 lg:items-end lg:text-right">
+      <p class="anim-fade-in font-mono text-xs uppercase tracking-[0.25em] text-ink/60 dark:text-white/50">
+        Hello, I'm
+      </p>
+      <h1 class="font-display text-[2.75rem] font-extrabold uppercase leading-[0.92] tracking-tight text-brand sm:text-6xl lg:text-[3.4rem] xl:text-6xl">
+        {
+          profile.nameLines.map((line, li) => (
+            <span class="-mt-[0.2em] block overflow-hidden pb-1 pt-[0.22em]">
+              <span class="hero-line inline-block" style={`animation-delay:${150 + li * 140}ms`}>
+                {line}
+              </span>
+            </span>
+          ))
+        }
+      </h1>
+
+      <div class="relocation anim-fade-in anim-delay-3" data-cursor-hover>
+        <span
+          class="inline-flex -rotate-6 items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-base font-semibold text-white shadow-xl shadow-black/20 transition-transform duration-300 hover:-rotate-2 hover:scale-105 sm:text-lg dark:bg-white dark:text-ink"
+        >
+          {profile.relocation}
+          <span class="inline-block animate-float text-xl" aria-hidden="true">✈️</span>
+        </span>
+      </div>
+
+      <a
+        href="#about"
+        data-magnetic="0.3"
+        class="anim-fade-in anim-delay-4 group inline-flex items-center gap-2 rounded-full border-2 border-brand px-6 py-2.5 font-semibold text-brand transition-colors hover:bg-brand hover:text-white"
+      >
+        About Me
+        <ArrowRight class="size-4 transition-transform group-hover:translate-x-1" />
+      </a>
+    </div>
+
+    <!-- Center: portrait -->
+    <div class="relative order-2 mx-auto w-full max-w-[22rem] lg:max-w-none">
+      <div class="portrait-reveal relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-cream-200 shadow-2xl shadow-black/20 dark:bg-night-100">
+        <img
+          src={profile.portrait}
+          alt={`Portrait of ${profile.name}`}
+          width="1200"
+          height="1500"
+          fetchpriority="high"
+          decoding="async"
+          data-parallax="-0.06"
+          class="portrait-img absolute inset-x-0 -top-[6%] h-[112%] w-full object-cover object-[50%_30%]"
+        />
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" aria-hidden="true"></div>
+      </div>
+
+      <!-- Rotating circular sticker -->
       <div
-        class="absolute inset-0 scale-125 rounded-full bg-yellow-400/30 blur-xl dark:bg-yellow-400/20"
+        class="anim-fade-in anim-delay-5 absolute -bottom-8 -right-2 grid size-28 place-items-center rounded-full bg-brand text-white shadow-xl shadow-brand/30 sm:-right-10 sm:size-32"
         aria-hidden="true"
       >
-      </div>
-      <div class="relative rounded-full p-[3px]">
-        <div
-          class="absolute inset-0 animate-spin-slow rounded-full bg-[conic-gradient(from_0deg,#fbbf24,#f97316,#f43f5e,#fbbf24)]"
-          aria-hidden="true"
-        >
-        </div>
-        <div class="relative rounded-full border-2 border-gray-50 shadow-2xl dark:border-[#07080b]">
-          <Avatar class="size-20" />
-        </div>
+        <svg viewBox="0 0 100 100" class="absolute inset-0 size-full animate-spin-slower">
+          <defs>
+            <path id="ring-path" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
+          </defs>
+          <text font-size="9.2" font-weight="700" letter-spacing="1.6" fill="currentColor">
+            <textPath href="#ring-path">{ringText}</textPath>
+          </text>
+        </svg>
+        <span class="font-display text-2xl font-extrabold">4+</span>
       </div>
     </div>
-    <div class="flex flex-col items-start gap-2">
-      <p class="font-semibold text-gray-900 dark:text-white">{profile.name}</p>
-      <Badge>
-        <span aria-hidden="true">📍</span>
-        {profile.location}
-        <span aria-hidden="true">{profile.flag}</span>
-      </Badge>
+
+    <!-- Right: title + intro -->
+    <div class="order-3 flex flex-col gap-5">
+      <h2 class="anim-fade-in anim-delay-2 font-display text-3xl font-extrabold leading-[1.05] tracking-tight text-brand sm:text-4xl">
+        {headline.map((line) => <span class="block">{line}</span>)}
+      </h2>
+      <p class="anim-fade-in anim-delay-3 max-w-md text-pretty text-base leading-relaxed text-ink/75 sm:text-lg dark:text-white/70" set:html={introHtml} />
+      <div class="anim-fade-in anim-delay-4 flex flex-wrap items-center gap-3">
+        <a
+          href={`mailto:${profile.email}`}
+          data-magnetic="0.25"
+          class="btn-shine inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-black/20 dark:bg-white dark:text-ink"
+        >
+          <MailIcon class="size-4" />
+          Let's talk
+        </a>
+        <a
+          href={profile.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-magnetic="0.25"
+          class="grid size-11 place-items-center rounded-full border border-ink/15 text-ink transition-colors hover:border-brand hover:text-brand dark:border-white/20 dark:text-white"
+          aria-label="LinkedIn"
+        >
+          <LinkedInIcon class="size-5" />
+        </a>
+      </div>
     </div>
   </div>
 
-  <h1
-    class="text-5xl font-extrabold tracking-tight text-gray-900 sm:text-6xl md:text-7xl dark:text-white"
-  >
-    <span class="anim-fade-in anim-delay-1 inline-block">Hi, I'm</span>
-    <span class="relative inline-block whitespace-nowrap">
-      <span class="sr-only">{profile.shortName}</span>
+  <!-- Giant scrolling statement -->
+  <div class="relative -mt-4 select-none overflow-hidden pb-2" aria-hidden="true">
+    <div class="flex w-max animate-marquee-slow whitespace-nowrap">
       {
-        letters.map((char, i) => (
-          <span
-            class="hero-letter gradient-name inline-block pb-2"
-            style={`animation-delay: ${250 + i * 55}ms, -${(i * 0.35).toFixed(2)}s`}
-            aria-hidden="true"
-          >
-            {char}
-          </span>
+        [0, 1].map(() => (
+          <div class="flex shrink-0 items-center gap-[0.35em] pr-[0.35em] font-display text-[18vw] font-extrabold uppercase leading-[0.85] tracking-tighter text-brand lg:text-[11rem]">
+            {marquee.map((word) => (
+              <>
+                <span>{word}</span>
+                <span class="text-[0.4em] text-ink/80 dark:text-white/70">✦</span>
+              </>
+            ))}
+          </div>
         ))
       }
-    </span>
-  </h1>
-
-  <p
-    class="anim-fade-in anim-delay-2 mt-3 flex min-h-[2.25rem] items-center text-2xl font-semibold text-gray-700 sm:text-3xl dark:text-gray-200"
-  >
-    <span class="sr-only">{roles.join(", ")}</span>
-    <span data-typewriter={JSON.stringify(roles)} aria-hidden="true">{roles[0]}</span>
-    <span
-      class="ml-0.5 inline-block h-[1.1em] w-[3px] animate-blink rounded-full bg-yellow-500"
-      aria-hidden="true"></span>
-  </p>
-
-  <p
-    class="anim-fade-in anim-delay-3 mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-gray-600 sm:text-xl dark:text-gray-400"
-  >
-    {summary}
-  </p>
-
-  <nav
-    class="anim-fade-in anim-delay-4 mt-10 flex flex-wrap items-center gap-3"
-    aria-label="Contact links"
-  >
-    <a
-      href={`mailto:${profile.email}`}
-      data-magnetic="0.25"
-      class="btn-shine group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-yellow-400 to-orange-500 px-6 py-3 font-semibold text-black shadow-lg shadow-orange-500/25 transition-shadow hover:shadow-xl hover:shadow-orange-500/40"
-    >
-      <MailIcon class="size-5" />
-      Get in touch
-      <ArrowRight class="size-4 transition-transform group-hover:translate-x-1" />
-    </a>
-    <SocialPill href={profile.linkedin} data-magnetic="0.2">
-      <LinkedInIcon class="size-5" />
-      LinkedIn
-    </SocialPill>
-    <SocialPill href={`tel:${profile.phone}`} data-magnetic="0.2">
-      <PhoneIcon class="size-5" />
-      Call me
-    </SocialPill>
-  </nav>
-
-  <dl
-    class="anim-fade-in anim-delay-5 mt-14 grid max-w-2xl grid-cols-3 divide-x divide-black/10 rounded-2xl border border-black/5 bg-white/50 py-5 backdrop-blur-sm dark:divide-white/10 dark:border-white/10 dark:bg-white/[0.03]"
-  >
-    {
-      stats.map((stat) => (
-        <div class="flex flex-col items-center px-2 text-center sm:px-4">
-          <dt class="order-2 mt-1 text-xs text-gray-500 sm:text-sm dark:text-gray-400">
-            {stat.label}
-          </dt>
-          <dd class="order-1 text-3xl font-bold tracking-tight text-gray-900 tabular-nums sm:text-4xl dark:text-white">
-            {stat.prefix && <span class="text-yellow-500">{stat.prefix}</span>}<span
-              data-count={stat.value}
-              data-decimals={stat.decimals}
-            >{stat.value.toFixed(stat.decimals)}</span>{stat.suffix && <span class="text-yellow-500">{stat.suffix}</span>}
-          </dd>
-        </div>
-      ))
-    }
-  </dl>
-
-  <a
-    href="#skills"
-    class="anim-fade-in anim-delay-5 mt-16 hidden items-center gap-3 text-sm text-gray-500 transition hover:text-gray-900 md:inline-flex dark:text-gray-400 dark:hover:text-white"
-  >
-    <span
-      class="flex h-9 w-6 justify-center rounded-full border-2 border-current pt-1.5"
-      aria-hidden="true"
-    >
-      <span class="block h-2 w-1 animate-scroll-hint rounded-full bg-current"></span>
-    </span>
-    Scroll to explore
-  </a>
-</div>
+    </div>
+  </div>
+</section>
 
 <style>
-  .hero-letter {
-    animation:
-      letter-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both,
-      shimmer 6s linear infinite;
+  .hero-line {
+    animation: line-up 1s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
-
-  @keyframes letter-in {
+  @keyframes line-up {
     from {
-      opacity: 0;
-      transform: translateY(0.6em) rotate(8deg) scale(0.8);
-      filter: blur(8px);
+      transform: translateY(105%);
     }
     to {
-      opacity: 1;
-      transform: translateY(0) rotate(0) scale(1);
-      filter: blur(0);
+      transform: translateY(0);
+    }
+  }
+
+  .portrait-reveal {
+    animation: portrait-in 1.3s cubic-bezier(0.77, 0, 0.18, 1) 0.1s both;
+  }
+  .portrait-reveal .portrait-img {
+    animation: portrait-zoom 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  }
+  @keyframes portrait-in {
+    from {
+      clip-path: inset(100% 0 0 0 round 2rem);
+    }
+    to {
+      clip-path: inset(0 0 0 0 round 2rem);
+    }
+  }
+  @keyframes portrait-zoom {
+    from {
+      scale: 1.25;
+    }
+    to {
+      scale: 1;
+    }
+  }
+
+  .relocation > span {
+    animation: sticker-in 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s both;
+  }
+  @keyframes sticker-in {
+    from {
+      opacity: 0;
+      transform: rotate(-20deg) scale(0.6);
     }
   }
 </style>

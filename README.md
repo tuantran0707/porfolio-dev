@@ -1,16 +1,17 @@
 # Nguyễn Thị Anh Thư — Portfolio
 
-Personal portfolio of **Nguyễn Thị Anh Thư**, Marketing Executive based in Ho Chi Minh City.
+Personal portfolio of **Nguyễn Thị Anh Thư**, Marketing Executive & Growth Marketer based in Da Nang City.
 
 Built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com).
 
 ## Editing content
 
-All personal content (profile, skills, experience, projects, education and certificates) lives in
+All personal content (profile, impact stats, journey, featured campaigns, press, education and certificates) lives in
 [`src/data/profile.ts`](src/data/profile.ts). Components only render that data.
 
 - Certificate files are in `public/certificates/`, with preview images in `public/certificates/previews/`.
-- To use a photo instead of the initials avatar, add the image to `public/` and set `avatar` in `profile.ts`.
+- Photos live in `public/images/` (`hero-portrait.webp` for the hero, `avatar.webp` for the About card); company logos in `public/images/logos/`, campaign and press images in `public/images/campaigns/` and `public/images/press/`.
+- The downloadable CV is `public/cv/Nguyen-Thi-Anh-Thu-CV.pdf`.
 - Update `site` in `astro.config.mjs` if the production domain changes.
 
 ## Development

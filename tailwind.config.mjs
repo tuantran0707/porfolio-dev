@@ -6,6 +6,14 @@ export default {
 		extend: {
 			fontFamily: {
 				sans: ['"Plus Jakarta Sans Variable"', 'system-ui', 'sans-serif'],
+				display: ['"Bricolage Grotesque Variable"', '"Plus Jakarta Sans Variable"', 'sans-serif'],
+			},
+			colors: {
+				// Editorial palette: cream paper + signature orange
+				brand: { DEFAULT: '#f26a1b', soft: '#ff8a3d', deep: '#c94f0c' },
+				cream: { DEFAULT: '#f3ebe0', 50: '#faf6f0', 100: '#f3ebe0', 200: '#e8dccb' },
+				ink: { DEFAULT: '#141110', soft: '#2a2420' },
+				night: { DEFAULT: '#100c0a', 50: '#1a1512', 100: '#211b17' },
 			},
 			keyframes: {
 				marquee: {
@@ -18,6 +26,10 @@ export default {
 					'40%': { opacity: '1' },
 					'80%, 100%': { opacity: '0', transform: 'translateY(10px)' },
 				},
+				float: {
+					'0%, 100%': { transform: 'translate(0, 0) rotate(0deg)' },
+					'50%': { transform: 'translate(4px, -5px) rotate(-6deg)' },
+				},
 				blink: {
 					'0%, 49%': { opacity: '1' },
 					'50%, 100%': { opacity: '0' },
@@ -28,6 +40,9 @@ export default {
 				'scroll-hint': 'scroll-hint 1.8s ease-in-out infinite',
 				blink: 'blink 1s step-end infinite',
 				'spin-slow': 'spin 6s linear infinite',
+				'spin-slower': 'spin 22s linear infinite',
+				'marquee-slow': 'marquee 60s linear infinite',
+				float: 'float 3.2s ease-in-out infinite',
 			},
 		},
 	},

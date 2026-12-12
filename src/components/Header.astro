@@ -1,57 +1,98 @@
 ---
 import ThemeToggle from "./ThemeToggle.astro"
-
 import { profile } from "@/data/profile"
 
-// `compact: true` items are hidden on small screens to keep the pill on one line.
 const navItems = [
-  { title: "Experience", section: "experience", url: "/#experience", compact: false },
-  { title: "Projects", section: "projects", url: "/#projects", compact: false },
-  { title: "About", section: "about", url: "/#about", compact: true },
-  { title: "Education", section: "education", url: "/#education", compact: true },
-  { title: "Certificates", section: "certificates", url: "/#certificates", compact: false },
-  { title: "Contact", section: "contact", url: "/#contact", compact: false },
+  { title: "Journey", section: "journey" },
+  { title: "Campaigns", section: "campaigns" },
+  { title: "About", section: "about" },
+  { title: "Education", section: "education" },
+  { title: "Certificates", section: "certificates" },
+  { title: "Contact", section: "contact" },
 ]
 ---
 
-<header
-  id="site-header"
-  class="fixed inset-x-0 top-0 z-40 flex justify-center px-3 pt-4"
->
-  <nav
-    class="header-nav anim-fade-in relative flex items-center gap-x-0.5 rounded-full border border-transparent px-2 py-1.5 text-sm font-medium text-gray-600 transition-all duration-500 dark:text-gray-300"
-    aria-label="Main navigation"
-  >
+<header id="site-header" class="fixed inset-x-0 top-0 z-40">
+  <div class="header-bar mx-auto mt-3 flex max-w-6xl items-center justify-between gap-3 rounded-full border border-transparent px-4 py-2 transition-all duration-500 sm:px-5">
+    <!-- Brand -->
     <a
       href="/"
-      class="mr-1 hidden size-8 place-items-center rounded-full bg-gradient-to-br from-yellow-400 to-orange-500 text-xs font-black text-black shadow-md shadow-orange-500/20 transition hover:scale-110 sm:grid"
+      class="anim-fade-in font-display text-xl font-extrabold tracking-tight text-ink dark:text-white"
       aria-label="Home"
     >
-      {profile.initials}
+      {profile.shortName}<span class="text-brand">.</span>
     </a>
 
-    <span
-      class="nav-indicator pointer-events-none absolute left-0 top-1/2 h-8 -translate-y-1/2 rounded-full bg-yellow-400/15 opacity-0 ring-1 ring-yellow-400/30"
-      aria-hidden="true"
-    ></span>
+    <!-- Desktop nav -->
+    <nav class="header-nav relative hidden items-center gap-x-0.5 text-sm font-medium text-ink/70 lg:flex dark:text-white/70" aria-label="Main navigation">
+      <span
+        class="nav-indicator pointer-events-none absolute left-0 top-1/2 h-8 -translate-y-1/2 rounded-full bg-brand/10 opacity-0 ring-1 ring-brand/30"
+        aria-hidden="true"
+      ></span>
+      {
+        navItems.map((link) => (
+          <a
+            class="nav-link relative z-10 block rounded-full px-3 py-1.5 transition-colors duration-200 hover:text-ink dark:hover:text-white"
+            data-nav-section={link.section}
+            data-nav-pill
+            href={`/#${link.section}`}
+          >
+            {link.title}
+          </a>
+        ))
+      }
+    </nav>
 
+    <!-- Actions -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <ThemeToggle />
+      <a
+        href={profile.cv}
+        download
+        class="group inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand dark:bg-white dark:text-ink dark:hover:bg-brand dark:hover:text-white"
+      >
+        <svg class="size-4 transition-transform group-hover:translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" /><path d="M7 11l5 5l5 -5" /><path d="M12 4l0 12" />
+        </svg>
+        <span class="hidden sm:inline">Download my CV</span>
+        <span class="sm:hidden">CV</span>
+      </a>
+      <button
+        type="button"
+        id="menu-btn"
+        class="menu-btn grid size-10 place-items-center rounded-full transition hover:bg-brand/10 lg:hidden"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span class="grid grid-cols-2 gap-1" aria-hidden="true">
+          <span class="dot size-[7px] rounded-[2px] bg-brand"></span>
+          <span class="dot size-[7px] rounded-[2px] bg-brand"></span>
+          <span class="dot size-[7px] rounded-[2px] bg-brand"></span>
+          <span class="dot size-[7px] rounded-[2px] bg-brand"></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <nav
+    id="mobile-menu"
+    class="mobile-menu absolute right-3 top-[4.5rem] w-60 origin-top-right rounded-3xl border border-black/5 bg-cream-50/95 p-2 shadow-2xl backdrop-blur-xl lg:hidden dark:border-white/10 dark:bg-night-100/95"
+    aria-label="Mobile navigation"
+  >
     {
-      navItems.map((link) => (
+      navItems.map((link, i) => (
         <a
-          class:list={[
-            "nav-link relative z-10 rounded-full px-2 py-1.5 text-xs transition-colors duration-200 hover:text-gray-900 sm:px-3 sm:text-sm dark:hover:text-white",
-            link.compact ? "hidden md:block" : "block",
-          ]}
+          class="nav-link flex items-center justify-between rounded-2xl px-4 py-3 font-display text-lg font-bold uppercase tracking-tight text-ink transition-colors hover:bg-brand/10 hover:text-brand dark:text-white"
           data-nav-section={link.section}
-          href={link.url}
+          href={`/#${link.section}`}
         >
           {link.title}
+          <span class="font-mono text-xs text-ink/40 dark:text-white/40">{String(i + 1).padStart(2, "0")}</span>
         </a>
       ))
     }
-    <div class="ml-1 border-l border-gray-300/50 pl-2 dark:border-white/10">
-      <ThemeToggle />
-    </div>
   </nav>
 </header>
 
@@ -66,13 +107,15 @@ const navItems = [
     const header = document.getElementById("site-header")
     const nav = header?.querySelector<HTMLElement>(".header-nav")
     const indicator = header?.querySelector<HTMLElement>(".nav-indicator")
-    const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-nav-section]")]
+    const menuBtn = document.getElementById("menu-btn")
+    const allLinks = [...document.querySelectorAll<HTMLAnchorElement>("[data-nav-section]")]
+    const pillLinks = allLinks.filter((l) => l.hasAttribute("data-nav-pill"))
     if (!header || !nav || !indicator) return
 
-    let active: HTMLAnchorElement | null = null
+    let active: string | null = null
 
-    const moveIndicator = (target: HTMLElement | null) => {
-      // Links hidden on small screens have no width; hide the pill instead of collapsing it.
+    const moveIndicator = (target: HTMLElement | null | undefined) => {
+      // Hidden links have no width; hide the pill instead of collapsing it.
       if (!target || target.offsetWidth === 0) {
         indicator.style.opacity = "0"
         return
@@ -81,34 +124,59 @@ const navItems = [
       indicator.style.width = `${target.offsetWidth}px`
       indicator.style.transform = `translate(${target.offsetLeft}px, -50%)`
     }
+    const activePill = () => pillLinks.find((l) => l.dataset.navSection === active)
 
-    const setActive = (link: HTMLAnchorElement | null) => {
-      active = link
-      links.forEach((l) => {
-        const isActive = l === link
+    const setActive = (section: string | null) => {
+      active = section
+      allLinks.forEach((l) => {
+        const isActive = l.dataset.navSection === section
         l.classList.toggle("is-active", isActive)
         if (isActive) l.setAttribute("aria-current", "location")
         else l.removeAttribute("aria-current")
       })
-      moveIndicator(link)
+      moveIndicator(activePill())
     }
 
-    links.forEach((link) => {
+    pillLinks.forEach((link) => {
       link.addEventListener("pointerenter", () => moveIndicator(link), { signal })
     })
-    nav.addEventListener("pointerleave", () => moveIndicator(active), { signal })
+    nav.addEventListener("pointerleave", () => moveIndicator(activePill()), { signal })
+
+    // Mobile menu
+    const setMenu = (open: boolean) => {
+      header.classList.toggle("menu-open", open)
+      menuBtn?.setAttribute("aria-expanded", String(open))
+      menuBtn?.setAttribute("aria-label", open ? "Close menu" : "Open menu")
+    }
+    menuBtn?.addEventListener(
+      "click",
+      (e) => {
+        e.stopPropagation()
+        setMenu(!header.classList.contains("menu-open"))
+      },
+      { signal }
+    )
+    document.addEventListener(
+      "click",
+      (e) => {
+        if (!(e.target as Element).closest("#mobile-menu")) setMenu(false)
+      },
+      { signal }
+    )
+    document.getElementById("mobile-menu")?.addEventListener("click", (e) => {
+      if ((e.target as Element).closest("a")) setMenu(false)
+    }, { signal })
+    document.addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false), { signal })
 
     // Track which section is in the middle of the viewport.
-    const sections = links
-      .map((l) => document.getElementById(l.dataset.navSection ?? ""))
+    const sections = [...new Set(allLinks.map((l) => l.dataset.navSection ?? ""))]
+      .map((id) => document.getElementById(id))
       .filter((s): s is HTMLElement => s !== null)
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (!entry.isIntersecting) return
-          const link = links.find((l) => l.dataset.navSection === entry.target.id) ?? null
-          setActive(link)
+          if (entry.isIntersecting) setActive(entry.target.id)
         })
       },
       { rootMargin: "-45% 0px -50% 0px" }
@@ -116,13 +184,12 @@ const navItems = [
     sections.forEach((s) => observer.observe(s))
     signal.addEventListener("abort", () => observer.disconnect())
 
-    // Clear the active state at the very top of the page (hero).
     const onScroll = () => {
       header.classList.toggle("is-scrolled", window.scrollY > 24)
       if (window.scrollY < window.innerHeight * 0.4) setActive(null)
     }
     window.addEventListener("scroll", onScroll, { passive: true, signal })
-    window.addEventListener("resize", () => moveIndicator(active), { passive: true, signal })
+    window.addEventListener("resize", () => moveIndicator(activePill()), { passive: true, signal })
     onScroll()
   })
 </script>
@@ -135,11 +202,45 @@ const navItems = [
       opacity 0.3s ease;
   }
 
-  .nav-link.is-active {
-    @apply font-semibold text-yellow-600 dark:text-yellow-400;
+  .header-nav .nav-link.is-active {
+    @apply font-semibold text-brand;
+  }
+  .mobile-menu .nav-link.is-active {
+    @apply bg-brand/10 text-brand;
   }
 
-  #site-header.is-scrolled .header-nav {
-    @apply border-black/5 bg-white/70 shadow-lg shadow-black/5 backdrop-blur-xl dark:border-white/10 dark:bg-gray-900/70 dark:shadow-black/40;
+  #site-header .header-bar {
+    margin-inline: auto;
+    width: calc(100% - 1.5rem);
+  }
+  #site-header.is-scrolled .header-bar {
+    @apply border-black/5 bg-cream-50/80 shadow-lg shadow-black/5 backdrop-blur-xl dark:border-white/10 dark:bg-night-100/80 dark:shadow-black/40;
+  }
+
+  /* `visibility` (delayed on close) keeps hidden links out of the tab order */
+  .mobile-menu {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px) scale(0.96);
+    transition:
+      opacity 0.25s ease,
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0.35s;
+  }
+  #site-header.menu-open .mobile-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  /* Four dots rotate into a "close" diamond when the menu is open */
+  .menu-btn > span {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #site-header.menu-open .menu-btn > span {
+    transform: rotate(45deg) scale(0.9);
   }
 </style>

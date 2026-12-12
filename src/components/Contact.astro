@@ -17,21 +17,21 @@ const { email } = profile
   </div>
 
   <div
-    class="relative overflow-hidden rounded-[calc(1.5rem-1px)] bg-white/95 px-6 py-16 text-center backdrop-blur-xl sm:px-12 md:py-20 dark:bg-[#0b0c10]/95"
+    class="relative overflow-hidden rounded-[calc(1.5rem-1px)] bg-white/95 px-6 py-16 text-center backdrop-blur-xl sm:px-12 md:py-20 dark:bg-night-50/95"
   >
     <!-- Ambient glows -->
-    <div class="pointer-events-none absolute -left-24 -top-24 size-72 rounded-full bg-yellow-400/20 blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -left-24 -top-24 size-72 rounded-full bg-brand/20 blur-3xl" aria-hidden="true"></div>
     <div class="pointer-events-none absolute -bottom-24 -right-24 size-72 rounded-full bg-rose-500/15 blur-3xl" aria-hidden="true"></div>
     <div class="dot-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true"></div>
 
     <div class="relative">
-      <p class="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-yellow-600 dark:text-yellow-400">
+      <p class="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-brand dark:text-brand-soft">
         Get in touch
       </p>
-      <h2 class="mx-auto max-w-2xl text-balance text-4xl font-extrabold tracking-tight text-gray-900 md:text-5xl dark:text-white">
+      <h2 class="mx-auto max-w-2xl text-balance font-display text-4xl font-extrabold uppercase tracking-tight text-ink md:text-5xl dark:text-white">
         Let's build your next <span class="gradient-name">campaign</span> together
       </h2>
-      <p class="mx-auto mt-5 max-w-xl text-pretty text-lg text-gray-600 dark:text-gray-400">
+      <p class="mx-auto mt-5 max-w-xl text-pretty text-lg text-ink/70 dark:text-white/55">
         Whether it's a product launch, an event or a multi-channel campaign, I'd love
         to hear about it.
       </p>
@@ -40,7 +40,7 @@ const { email } = profile
         <a
           href={`mailto:${email}`}
           data-magnetic="0.25"
-          class="btn-shine group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-yellow-400 to-orange-500 px-7 py-3.5 font-semibold text-black shadow-lg shadow-orange-500/25 hover:shadow-xl hover:shadow-orange-500/40"
+          class="btn-shine group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-soft to-brand px-7 py-3.5 font-semibold text-black shadow-lg shadow-orange-500/25 hover:shadow-xl hover:shadow-orange-500/40"
         >
           <MailIcon class="size-5" />
           Email me
@@ -51,7 +51,7 @@ const { email } = profile
           target="_blank"
           rel="noopener noreferrer"
           data-magnetic="0.2"
-          class="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/70 px-6 py-3.5 font-medium text-gray-800 backdrop-blur hover:border-gray-900 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-white"
+          class="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/70 px-6 py-3.5 font-medium text-ink/90 backdrop-blur hover:border-brand hover:text-brand dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-white"
         >
           <LinkedInIcon class="size-5" />
           LinkedIn
@@ -59,7 +59,7 @@ const { email } = profile
         <a
           href={`tel:${profile.phone}`}
           data-magnetic="0.2"
-          class="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/70 px-6 py-3.5 font-medium text-gray-800 backdrop-blur hover:border-gray-900 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-white"
+          class="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/70 px-6 py-3.5 font-medium text-ink/90 backdrop-blur hover:border-brand hover:text-brand dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-white"
         >
           <PhoneIcon class="size-5" />
           {profile.phoneDisplay}
@@ -69,7 +69,7 @@ const { email } = profile
       <button
         type="button"
         data-copy-email={email}
-        class="group mt-8 inline-flex items-center gap-2 rounded-lg px-3 py-1.5 font-mono text-sm text-gray-500 transition hover:bg-black/5 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-white"
+        class="group mt-8 inline-flex items-center gap-2 rounded-lg px-3 py-1.5 font-mono text-sm text-ink/55 transition hover:bg-black/5 hover:text-ink dark:text-white/55 dark:hover:bg-white/5 dark:hover:text-white"
       >
         {email}
         <span class="copy-label rounded bg-black/5 px-1.5 py-0.5 font-sans text-[11px] dark:bg-white/10">Copy</span>

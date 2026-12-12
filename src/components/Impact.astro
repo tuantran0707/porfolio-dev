@@ -1,0 +1,25 @@
+---
+import { profile } from "@/data/profile"
+---
+
+<dl class="grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-ink/10 ring-1 ring-ink/10 md:grid-cols-3 dark:bg-white/10 dark:ring-white/10">
+  {
+    profile.impact.map((stat, i) => (
+      <div
+        class="group relative flex flex-col bg-cream-50 p-5 transition-colors duration-500 hover:bg-brand sm:p-7 dark:bg-night-50 dark:hover:bg-brand"
+        data-reveal
+        data-reveal-delay={(i % 3) * 90}
+      >
+        <dt class="order-2 mt-2 text-sm font-semibold text-ink transition-colors group-hover:text-white sm:text-base dark:text-white">
+          {stat.label}
+        </dt>
+        <dd class="order-1 font-display text-4xl font-extrabold tracking-tight text-brand tabular-nums transition-colors group-hover:text-white sm:text-5xl lg:text-6xl">
+          {stat.prefix}<span data-count={stat.value} data-decimals={stat.decimals}>{stat.value.toFixed(stat.decimals)}</span>{stat.suffix}
+        </dd>
+        <dd class="order-3 mt-1 text-xs leading-snug text-ink/55 transition-colors group-hover:text-white/85 sm:text-sm dark:text-white/50">
+          {stat.note}
+        </dd>
+      </div>
+    ))
+  }
+</dl>
