@@ -33,10 +33,12 @@ const ringText = "GROWTH MARKETING • CAMPAIGNS • EVENTS • "
       <p class="anim-fade-in font-mono text-xs uppercase tracking-[0.25em] text-ink/60 dark:text-white/50">
         Hello, I'm
       </p>
-      <h1 class="font-display text-[2.75rem] font-extrabold uppercase leading-[0.92] tracking-tight text-brand sm:text-6xl lg:text-[3.4rem] xl:text-6xl">
+      <h1 class="flex flex-col gap-[0.22em] font-vn text-[2.6rem] font-extrabold uppercase leading-[1.08] tracking-tight text-brand sm:text-6xl lg:text-[3.25rem] xl:text-[3.6rem]">
         {
+          /* Each line slides up inside a mask; the extra padding keeps
+             Vietnamese diacritics (Ễ, Ị, the horn of Ư) inside the mask. */
           profile.nameLines.map((line, li) => (
-            <span class="-mt-[0.2em] block overflow-hidden pb-1 pt-[0.22em]">
+            <span class="-mx-[0.2em] -my-[0.3em] block overflow-hidden px-[0.2em] py-[0.3em]">
               <span class="hero-line inline-block" style={`animation-delay:${150 + li * 140}ms`}>
                 {line}
               </span>
@@ -131,7 +133,7 @@ const ringText = "GROWTH MARKETING • CAMPAIGNS • EVENTS • "
     <div class="flex w-max animate-marquee-slow whitespace-nowrap">
       {
         [0, 1].map(() => (
-          <div class="flex shrink-0 items-center gap-[0.35em] pr-[0.35em] font-display text-[18vw] font-extrabold uppercase leading-[0.85] tracking-tighter text-brand lg:text-[11rem]">
+          <div class="flex shrink-0 items-center gap-[0.35em] pr-[0.35em] font-display text-[14vw] font-extrabold uppercase leading-[0.9] tracking-tighter text-brand sm:text-[10vw] lg:text-[6rem]">
             {marquee.map((word) => (
               <>
                 <span>{word}</span>

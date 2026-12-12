@@ -7,6 +7,8 @@ export default {
 			fontFamily: {
 				sans: ['"Plus Jakarta Sans Variable"', 'system-ui', 'sans-serif'],
 				display: ['"Bricolage Grotesque Variable"', '"Plus Jakarta Sans Variable"', 'sans-serif'],
+				// Vietnamese-first display face for the name (clean stacked diacritics)
+				vn: ['"Be Vietnam Pro"', '"Plus Jakarta Sans Variable"', 'sans-serif'],
 			},
 			colors: {
 				// Editorial palette: cream paper + signature orange

@@ -17,6 +17,9 @@ dependencies:
   '@fontsource-variable/plus-jakarta-sans':
     specifier: 5.0.20
     version: 5.0.20
+  '@fontsource/be-vietnam-pro':
+    specifier: ^5.3.1
+    version: 5.3.1
   astro:
     specifier: 4.4.5
     version: 4.4.5(typescript@5.3.3)
@@ -620,6 +623,10 @@ packages:
 
   /@fontsource-variable/plus-jakarta-sans@5.0.20:
     resolution: {integrity: sha512-huGRbvrF0dVCF8za32BnDy+W9UqKHOO148C5mFoDW77CARW3pgrZG+r35VKBZjqTM/kZJzbVctsxfXOiP5EUFw==}
+    dev: false
+
+  /@fontsource/be-vietnam-pro@5.3.1:
+    resolution: {integrity: sha512-IRgg84p2LEwImHh9JfPUdBPouFkanusHC5ADv9wabs3jhjwkOmCQuihK1SIksvgTcuP31fttcKV6ghbICE5uvw==}
     dev: false
 
   /@isaacs/cliui@8.0.2:
